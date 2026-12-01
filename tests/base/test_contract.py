@@ -6,9 +6,8 @@ from __future__ import annotations
 import pytest
 
 from soju.base.contract import BaseLanguage
-from soju.base.plugins import get_base_language
 from soju.base.english.plugin import EnglishBase
-from soju.base.plugins import ENV_BASE_LANGUAGE
+from soju.base.plugins import ENV_BASE_LANGUAGE, get_base_language
 
 
 def test_get_base_language_en_is_base_language() -> None:

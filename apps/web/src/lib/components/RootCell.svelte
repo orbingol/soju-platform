@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SpeakButton from '$lib/components/SpeakButton.svelte';
+  import SpeakButton from '#lib/components/SpeakButton.svelte';
 
   interface Props {
     hangul: string;

@@ -9,20 +9,19 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from soju.cli.app import app as soju_app
 from soju.cli import examples as examples_cli
 from soju.cli import promote as promote_cli
 from soju.cli import validate as validate_cli
 from soju.cli import verbs as verbs_cli
 from soju.cli import words as words_cli
+from soju.cli.app import app as soju_app
+from soju.core.yaml_io import load_yaml
 from soju.registry.topics import load_topic, save_topic
-from soju.registry.vocabulary import load_vocabulary, vocabulary_by_id
+from soju.registry.verbs import verb_table_path
+from soju.registry.vocabulary import load_vocabulary, vocabulary_by_id, vocabulary_by_type
 from soju.services.validation.alignment import validate_alignment
 from soju.services.validation.registry_checks import validate_registry
 from soju.services.validation.schemas import validate_schemas
-from soju.core.yaml_io import load_yaml
-from soju.registry.verbs import verb_table_path
-from soju.registry.vocabulary import vocabulary_by_type
 
 pytestmark = pytest.mark.system
 

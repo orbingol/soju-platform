@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
-import { vocabularyCrumbs, topicsHref } from '$lib/education-nav';
-import { loadTopicPage, loadTopics } from '$lib/data/loader';
+import { vocabularyCrumbs, topicsHref } from '#lib/education-nav.ts';
+import { loadTopicPage, loadTopics } from '#lib/data/loader.ts';
 
 export const prerender = true;
 

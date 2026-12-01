@@ -5,10 +5,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from soju.services.promote import promote_topic
-from tests.constants import WORD_ID
 from soju.registry.topics import load_topic, save_topic
 from soju.registry.vocabulary import vocabulary_by_id
+from soju.services.promote import promote_topic
+from tests.constants import WORD_ID
 
 
 def test_promote_topic_converts_local_to_ref(data_root: Path) -> None:

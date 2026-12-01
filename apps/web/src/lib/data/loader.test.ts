@@ -21,7 +21,7 @@ import {
   resolveGrammarCategory,
   resolveTypeBySlug,
   resolveVerbCell,
-  typeSlugsForPrerender
+  typeSlugsForPrerender,
 } from './loader';
 import type { VerbEntry } from './types';
 
@@ -54,9 +54,7 @@ describe('loader', () => {
     expect(sections.length).toBeGreaterThanOrEqual(1);
     const entries = sections.flatMap((s) => s.entries);
     expect(entries.length).toBeGreaterThan(0);
-    expect(sections.map((s) => s.id)).toEqual(
-      expect.arrayContaining(['parents', 'siblings', 'children'])
-    );
+    expect(sections.map((s) => s.id)).toEqual(expect.arrayContaining(['parents', 'siblings', 'children']));
   });
 
   it('shows verb tense examples on topic pages', () => {
@@ -80,9 +78,7 @@ describe('loader', () => {
 
   it('includes question words category', () => {
     const questions = loadGrammarPatterns(DATA_DIR).filter((p) => p.category === 'question_words');
-    expect(questions.map((p) => p.id)).toEqual(
-      expect.arrayContaining(['museun', 'eonje', 'wae', 'eolmana'])
-    );
+    expect(questions.map((p) => p.id)).toEqual(expect.arrayContaining(['museun', 'eonje', 'wae', 'eolmana']));
   });
 
   it('loads types and hides phrases/verbs from type prerender slugs', () => {
@@ -134,7 +130,7 @@ describe('loader', () => {
     const cell = resolveVerbCell(verb, 'present', {
       variant: 'casual_polite',
       label: 'Casual',
-      subtitle: '해요'
+      subtitle: '해요',
     });
     expect(cell.form).toBe('먹어요');
 
@@ -143,7 +139,7 @@ describe('loader', () => {
       label: 'Both',
       subtitle: '',
       join: ['casual_polite', 'formal_polite'],
-      separator: ' / '
+      separator: ' / ',
     });
     expect(combined.form).toContain('먹어요');
     expect(combined.form).toContain('먹습니다');
@@ -154,7 +150,7 @@ describe('loader', () => {
       hangul: '먹다',
       romanization: 'meok-da',
       english: 'to eat',
-      forms: { present: { casual_polite: '먹어요' } }
+      forms: { present: { casual_polite: '먹어요' } },
     };
     expect(matchesVocabularySearch(entry, '')).toBe(true);
     expect(matchesVocabularySearch(entry, '먹')).toBe(true);
@@ -192,9 +188,7 @@ describe('loader', () => {
     const themes = loadPracticeThemes(DATA_DIR);
     expect(themes.length).toBe(5);
     expect(themes.every((t) => t.id && t.label && t.description)).toBe(true);
-    expect(themes.map((t) => t.id)).toEqual(
-      expect.arrayContaining(['cafe', 'directions', 'family', 'daily_routine', 'shopping'])
-    );
+    expect(themes.map((t) => t.id)).toEqual(expect.arrayContaining(['cafe', 'directions', 'family', 'daily_routine', 'shopping']));
   });
 
   it('loads levels config with default and grammar summary', () => {

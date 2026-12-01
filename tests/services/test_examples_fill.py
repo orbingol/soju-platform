@@ -115,7 +115,7 @@ def test_diagnose_and_merge_verb_helpers() -> None:
 
 
 def test_fill_examples_local_refresh(data_root: Path) -> None:
-    store, warnings, updated = fill_examples(
+    store, _warnings, updated = fill_examples(
         llm=None,
         temperature=0.0,
         verb_batch_size=4,
@@ -169,7 +169,7 @@ def test_fill_examples_clean_only(data_root: Path) -> None:
     store = load_examples_store(data_root)
     store[WORD_ID]["default"][0]["english"] = "I go to school. (formal)"
     save_examples_store(store, data_root)
-    out, warnings, updated = fill_examples(
+    out, _warnings, updated = fill_examples(
         llm=None,
         temperature=0.0,
         verb_batch_size=1,
@@ -204,7 +204,7 @@ def test_dry_run_examples_preview(data_root: Path) -> None:
 
 def test_fill_examples_progress_callback(data_root: Path, capsys: pytest.CaptureFixture[str]) -> None:
     messages: list[str] = []
-    store, warnings, updated = fill_examples(
+    _store, _warnings, updated = fill_examples(
         llm=None,
         temperature=0.0,
         verb_batch_size=4,
@@ -254,7 +254,7 @@ class _FakeLlm:
         self.payload = payload
         self.calls = 0
 
-    def chat(self, messages, **kwargs):  # noqa: ANN001
+    def chat(self, messages, **kwargs):
         self.calls += 1
         if isinstance(self.payload, str):
             return self.payload
@@ -271,7 +271,7 @@ def test_fill_examples_nouns_with_fake_llm(data_root: Path) -> None:
         ]
     }
     llm = _FakeLlm(payload)
-    store, warnings, updated = fill_examples(
+    store, _warnings, updated = fill_examples(
         llm=llm,
         temperature=0.0,
         verb_batch_size=1,
@@ -293,7 +293,7 @@ def test_fill_examples_nouns_with_fake_llm(data_root: Path) -> None:
 
 def test_fill_examples_verbs_with_fake_llm(data_root: Path) -> None:
     llm = _FakeLlm(_complete_verb_examples_payload())
-    store, warnings, updated = fill_examples(
+    store, _warnings, updated = fill_examples(
         llm=llm,
         temperature=0.0,
         verb_batch_size=4,
@@ -369,7 +369,7 @@ def test_chat_json_and_batch_helpers(data_root: Path) -> None:
     assert WORD_ID in nouns
 
     class _Boom(_FakeLlm):
-        def chat(self, messages, **kwargs):  # noqa: ANN001
+        def chat(self, messages, **kwargs):
             raise LlmError("down")
 
     with pytest.raises(LlmError):

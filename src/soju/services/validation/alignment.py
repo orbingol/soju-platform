@@ -45,9 +45,8 @@ def validate_alignment(table: dict, verbs: list[dict], root=None) -> list[str]:
             for req in required_variants:
                 if not has_variant(forms, req):
                     errors.append(f"{label}: missing forms.{tense_id}.{req}")
-                if verb_id in examples_store and isinstance(tense_examples, dict):
-                    if tense_examples and not has_variant(tense_examples, req):
-                        errors.append(f"{label}: missing examples.{tense_id}.{req}")
+                if verb_id in examples_store and isinstance(tense_examples, dict) and tense_examples and not has_variant(tense_examples, req):
+                    errors.append(f"{label}: missing examples.{tense_id}.{req}")
 
     for verb in verbs:
         label = verb.get("hangul", verb["id"])

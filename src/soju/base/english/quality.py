@@ -27,9 +27,7 @@ def is_bad_english(english: str, tense: str | None = None) -> bool:
     """Return True for broken past forms or parenthetical register notes."""
     if tense == "past" and BROKEN_PAST_ENGLISH.search(english):
         return True
-    if PAREN_ENGLISH.search(english):
-        return True
-    return False
+    return bool(PAREN_ENGLISH.search(english))
 
 
 def is_bare_english(english: str) -> bool:

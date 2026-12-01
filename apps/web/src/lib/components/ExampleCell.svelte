@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Example } from '$lib/data/types';
-  import SpeakButton from '$lib/components/SpeakButton.svelte';
+  import type { Example } from '#lib/data/types.ts';
+  import SpeakButton from '#lib/components/SpeakButton.svelte';
 
   interface Props {
     examples: Example[];

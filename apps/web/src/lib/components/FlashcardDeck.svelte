@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 
   import {
     buildDeckKey,
@@ -14,9 +14,9 @@
     shuffle,
     type Flashcard,
     type FlashcardProgress,
-  } from '$lib/flashcards';
-  import type { TopicMeta } from '$lib/data/types';
-  import SpeakButton from '$lib/components/SpeakButton.svelte';
+  } from '#lib/flashcards.ts';
+  import type { TopicMeta } from '#lib/data/types.ts';
+  import SpeakButton from '#lib/components/SpeakButton.svelte';
 
   interface Props {
     cards: Flashcard[];
@@ -120,7 +120,7 @@
   }
 
   function changeSource(nextSource: string) {
-    window.location.href = `${base}/education/flashcards/${nextSource}/`;
+    window.location.href = resolve(`education/flashcards/${nextSource}/`);
   }
 </script>
 

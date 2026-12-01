@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING, Annotated, Optional
+from typing import TYPE_CHECKING, Annotated
 
 import typer
 
@@ -39,7 +39,7 @@ def _apply_server_overrides(
 
 def backend(
     config: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option(
             "--config",
             "-c",
@@ -50,11 +50,11 @@ def backend(
         ),
     ] = None,
     host: Annotated[
-        Optional[str],
+        str | None,
         typer.Option("--host", help="Bind host (overrides YAML server.host)"),
     ] = None,
     port: Annotated[
-        Optional[int],
+        int | None,
         typer.Option("--port", help="Bind port (overrides YAML server.port)", min=1, max=65535),
     ] = None,
 ) -> None:
@@ -83,7 +83,7 @@ def backend(
     except FileNotFoundError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
-    except Exception as exc:  # noqa: BLE001 - surface config/validation errors to the CLI
+    except Exception as exc:
         typer.echo(f"Error loading backend config: {exc}", err=True)
         raise typer.Exit(code=1) from exc
 

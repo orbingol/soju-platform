@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { sojuApiBaseUrl } from '$lib/config';
+import { sojuApiBaseUrl } from '#lib/config.ts';
 
 import { apiUrl, fetchWithTimeout, jsonPost } from './http';
 

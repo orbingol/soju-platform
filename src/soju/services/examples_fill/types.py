@@ -10,4 +10,4 @@ ProgressFn = Callable[[str], None]
 
 def noop_progress(_msg: str) -> None:
     """Default progress sink (no I/O)."""
-    return None
+    return

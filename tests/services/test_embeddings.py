@@ -13,15 +13,15 @@ from soju.services.embeddings.build import (
     make_ollama_embed_fn,
 )
 from soju.services.embeddings.cosine import cosine_similarity
+from soju.services.embeddings.documents import (
+    load_grammar_docs,
+    load_vocab_docs,
+)
 from soju.services.embeddings.paths import (
     embeddings_cache_dir,
     grammar_jsonl_path,
     meta_json_path,
     vocab_jsonl_path,
-)
-from soju.services.embeddings.documents import (
-    load_grammar_docs,
-    load_vocab_docs,
 )
 from tests.constants import VERB_ID, WORD_ID
 

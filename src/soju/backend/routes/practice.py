@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -58,8 +58,8 @@ def _raise_service_error(exc: PracticeServiceError) -> None:
 @router.post("/v1/soju/practice/generate")
 async def practice_generate(
     body: PracticeGenerateRequest,
-    llm: LlmProxyService = Depends(get_llm),
-    settings: BackendSettings = Depends(get_settings),
+    llm: Annotated[LlmProxyService, Depends(get_llm)],
+    settings: Annotated[BackendSettings, Depends(get_settings)],
 ) -> dict[str, Any]:
     """Embed theme/topic, retrieve vocab/grammar, and generate a practice session."""
     service = _practice_service(llm, settings)
@@ -81,8 +81,8 @@ async def practice_generate(
 @router.post("/v1/soju/practice/evaluate-story")
 async def practice_evaluate_story(
     body: PracticeEvaluateRequest,
-    llm: LlmProxyService = Depends(get_llm),
-    settings: BackendSettings = Depends(get_settings),
+    llm: Annotated[LlmProxyService, Depends(get_llm)],
+    settings: Annotated[BackendSettings, Depends(get_settings)],
 ) -> dict[str, str]:
     """Evaluate a learner story against a model reference."""
     service = _practice_service(llm, settings)
@@ -101,8 +101,8 @@ async def practice_evaluate_story(
 @router.post("/v1/soju/practice/story-topic")
 async def practice_story_topic(
     body: PracticeStoryTopicRequest,
-    llm: LlmProxyService = Depends(get_llm),
-    settings: BackendSettings = Depends(get_settings),
+    llm: Annotated[LlmProxyService, Depends(get_llm)],
+    settings: Annotated[BackendSettings, Depends(get_settings)],
 ) -> dict[str, str]:
     """Generate one age-appropriate story topic for the current theme."""
     service = _practice_service(llm, settings)

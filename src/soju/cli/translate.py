@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from typing import Annotated, Optional
+from typing import Annotated
 
 import typer
 
@@ -24,7 +24,7 @@ app = make_app()
 def translate(
     file: Annotated[Path, typer.Option("--file", "-f", help="Plain-text word list file")],
     output: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option("--output", "-o", help="Write JSON to this file instead of stdout"),
     ] = None,
     model: Annotated[str, typer.Option("--model", help="Ollama model name")] = DEFAULT_MODEL,
@@ -36,7 +36,7 @@ def translate(
         flag("--skip-existing", help="Omit entries already in the registry"),
     ] = False,
     level: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--level",
             help="Course level (default: SOJU_LANGUAGE_LEVEL or 1A; see data/content/levels.yaml)",

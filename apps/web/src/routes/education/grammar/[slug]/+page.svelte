@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 
-  import GrammarConversation from '$lib/components/GrammarConversation.svelte';
+  import GrammarConversation from '#lib/components/GrammarConversation.svelte';
 
   let { data } = $props();
 
@@ -22,7 +22,7 @@
   <header class="grammar-hero">
     <h1 class="grammar-title">
       {data.category.label}
-      <a class="grammar-back-inline" href="{base}/education/grammar/">(Back to Grammar)</a>
+      <a class="grammar-back-inline" href={resolve('education/grammar/')}>(Back to Grammar)</a>
     </h1>
     <p class="grammar-summary">{data.category.description}</p>
   </header>
@@ -30,7 +30,7 @@
   <ul class="grammar-index-list">
     {#each data.patterns ?? [] as pattern (pattern.id)}
       <li>
-        <a href="{base}/education/grammar/{pattern.id}/">
+        <a href={resolve(`education/grammar/${pattern.id}/`)}>
           <span class="grammar-form">{pattern.form}</span>
           <span class="grammar-english">{pattern.english}</span>
         </a>
@@ -47,9 +47,9 @@
     <h1 class="grammar-title">
       {page.form}
       {#if data.category}
-        <a class="grammar-back-inline" href="{base}/education/grammar/{data.category.slug}/">(Back to {data.category.label})</a>
+        <a class="grammar-back-inline" href={resolve(`education/grammar/${data.category.slug}/`)}>(Back to {data.category.label})</a>
       {:else}
-        <a class="grammar-back-inline" href="{base}/education/grammar/">(Back to Grammar)</a>
+        <a class="grammar-back-inline" href={resolve('education/grammar/')}>(Back to Grammar)</a>
       {/if}
     </h1>
     <p class="grammar-subtitle">{page.english}</p>

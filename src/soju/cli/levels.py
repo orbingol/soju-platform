@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Annotated, Optional
+from typing import Annotated
 
 import typer
 
@@ -33,7 +33,7 @@ def list_unassigned_cmd(
     ] = "table",
     kind: Annotated[str, typer.Option("--kind", help=_KIND_HELP)] = "vocabulary",
     type_id: Annotated[
-        Optional[str],
+        str | None,
         typer.Option("--type", help="Filter by vocabulary type id (e.g. noun, verb)"),
     ] = None,
 ) -> None:
@@ -74,11 +74,11 @@ def set_cmd(
         flag("--all-unassigned", help="Assign every unassigned entry of the chosen kind"),
     ] = False,
     ids: Annotated[
-        Optional[list[str]],
+        list[str] | None,
         typer.Option("--id", help="Vocabulary UUID or grammar pattern id (repeatable)"),
     ] = None,
     ids_file: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option("--ids-file", help="File of ids (one per line); use - for stdin"),
     ] = None,
     dry_run: Annotated[bool, flag("--dry-run")] = False,

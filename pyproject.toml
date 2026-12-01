@@ -100,5 +100,10 @@ max-line-length = 180
 [tool.ruff]
 line-length = 180
 
+[tool.ruff.lint]
+# Callers and the CLI treat bad documents and model payloads as ValueError,
+# including type mismatches. TRY004 would split that contract into TypeError.
+ignore = ["TRY004"]
+
 [tool.poe]
 include = ".poe_tasks.toml"

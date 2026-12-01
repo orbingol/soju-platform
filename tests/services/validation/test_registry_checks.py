@@ -5,11 +5,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from soju.services.validation.registry_checks import validate_registry
-from tests.constants import WORD_ID
 from soju.registry.examples import load_examples_store, save_examples_store
 from soju.registry.topics import load_topic, save_topic
 from soju.registry.vocabulary import load_vocabulary, save_vocabulary, vocabulary_by_id
+from soju.services.validation.registry_checks import validate_registry
+from tests.constants import WORD_ID
 
 
 def test_validate_registry_ok_on_minimal_fixture(data_root: Path) -> None:

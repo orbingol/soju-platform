@@ -1,4 +1,4 @@
-import { getItem, setItem } from '$lib/storage';
+import { getItem, setItem } from '#lib/storage.ts';
 
 const THEME_KEY = 'theme';
 export type ThemeMode = 'auto' | 'light' | 'dark';

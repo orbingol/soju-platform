@@ -1,8 +1,25 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
 
+const configuredBase = process.env.PUBLIC_BASE_PATH ?? '';
+const base: '' | `/${string}` = configuredBase === '' ? '' : configuredBase.startsWith('/') ? (configuredBase as `/${string}`) : `/${configuredBase}`;
+
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [
+    sveltekit({
+      adapter: adapter({
+        // GitHub Pages serves 404.html for missing paths (SPA fallback).
+        fallback: '404.html',
+      }),
+      paths: {
+        base,
+      },
+      prerender: {
+        entries: ['*'],
+      },
+    }),
+  ],
   server: {
     host: '0.0.0.0',
     port: 14321,

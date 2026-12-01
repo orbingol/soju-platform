@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
 import type { PracticeRetrieveResult } from './retrieve';
 
@@ -12,7 +12,7 @@ import type { PracticeRetrieveResult } from './retrieve';
  *   mismatch, unknown level) or a generic message if the response body has no `error` field.
  */
 export async function fetchRetrieval(level: string, queryVector: number[], options: { includeUnassigned?: boolean } = {}): Promise<PracticeRetrieveResult> {
-  const response = await fetch(`${base}/api/practice/retrieve`, {
+  const response = await fetch(resolve('api/practice/retrieve'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -37,7 +37,7 @@ export type StagingKind = 'exercises' | 'stories' | 'vocabulary';
  * @throws {Error} With the endpoint's `error` field when present, otherwise ``Save failed``.
  */
 export async function postStaging(kind: StagingKind, payload: unknown, date?: string): Promise<void> {
-  const response = await fetch(`${base}/api/staging`, {
+  const response = await fetch(resolve('api/staging'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(date ? { kind, payload, date } : { kind, payload }),

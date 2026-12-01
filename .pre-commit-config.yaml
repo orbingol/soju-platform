@@ -19,7 +19,7 @@ repos:
     - id: remove-tabs
       exclude: ^(data/|docs/Makefile$)
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.15.21
+  rev: v0.17.6
   hooks:
     - id: ruff-check
       args: [--fix]
@@ -38,6 +38,6 @@ repos:
       entry: bash scripts/pre-commit-prettier.sh
       files: ^apps/web/.*\.(js|ts|css|html|json|svelte)$
       additional_dependencies:
-        - prettier@3.9.5
+        - prettier@3.10.1
         - prettier-plugin-svelte@3.5.2
-        - svelte@5.56.4
+        - svelte@5.59.2

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 
-  import type { NavItem } from '$lib/nav';
+  import type { NavItem } from '#lib/nav.ts';
 
   interface Props {
     siteTitle?: string;
@@ -13,7 +13,7 @@
 
   let { siteTitle = 'Soju (소주)', sectionTitle, sectionHref, navLabel = 'Site', navItems = [] }: Props = $props();
 
-  const homeHref = `${base}/`;
+  const homeHref = resolve('/');
 
   function childCurrent(item: NavItem): boolean {
     return item.children?.some((child) => child.current) ?? false;

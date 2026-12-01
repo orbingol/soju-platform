@@ -1,6 +1,6 @@
-import { aiTutorName, chatVocabSuffix, defaultChatSystemPrompt } from '$lib/config';
-import { buildVocabularySummary } from '$lib/data/loader';
-import { getItem, removeItem, setItem } from '$lib/storage';
+import { aiTutorName, chatVocabSuffix, defaultChatSystemPrompt } from '#lib/config.ts';
+import { buildVocabularySummary } from '#lib/data/loader.ts';
+import { getItem, removeItem, setItem } from '#lib/storage.ts';
 
 export const GLOBAL_CHAT_SESSION_KEY = 'global-chat';
 

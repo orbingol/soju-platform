@@ -1,5 +1,5 @@
-import { AI_FETCH_TIMEOUT_MS, apiUrl, fetchWithTimeout } from '$lib/ai/http';
-import { applyClientConfig, type SojuClientConfigPayload } from '$lib/config';
+import { AI_FETCH_TIMEOUT_MS, apiUrl, fetchWithTimeout } from '#lib/ai/http.ts';
+import { applyClientConfig, type SojuClientConfigPayload } from '#lib/config.ts';
 
 let loadPromise: Promise<boolean> | null = null;
 

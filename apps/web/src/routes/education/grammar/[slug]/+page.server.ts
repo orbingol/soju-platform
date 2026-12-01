@@ -1,8 +1,8 @@
 import type { EntryGenerator, PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 
-import { vocabularyCrumbs, grammarHref } from '$lib/education-nav';
-import { loadGrammarCategories, loadGrammarPatternPage, loadGrammarPatterns, loadGrammarPatternsByCategory, resolveGrammarCategory } from '$lib/data/loader';
+import { vocabularyCrumbs, grammarHref } from '#lib/education-nav.ts';
+import { loadGrammarCategories, loadGrammarPatternPage, loadGrammarPatterns, loadGrammarPatternsByCategory, resolveGrammarCategory } from '#lib/data/loader.ts';
 
 export const prerender = true;
 

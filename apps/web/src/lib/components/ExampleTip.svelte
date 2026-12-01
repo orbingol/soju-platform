@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
-  import type { Example } from '$lib/data/types';
-  import { speak } from '$lib/tts';
+  import type { Example } from '#lib/data/types.ts';
+  import { speak } from '#lib/tts.ts';
 
   interface Props {
     examples: Example[];

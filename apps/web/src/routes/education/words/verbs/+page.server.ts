@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-import { vocabularyCrumbs, wordTypesHref } from '$lib/education-nav';
-import { loadTypePage } from '$lib/data/loader';
+import { vocabularyCrumbs, wordTypesHref } from '#lib/education-nav.ts';
+import { loadTypePage } from '#lib/data/loader.ts';
 
 export const prerender = true;
 

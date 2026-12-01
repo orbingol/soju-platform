@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
-  import { clearProgress } from '$lib/flashcards';
-  import { getItem, setItem } from '$lib/storage';
-  import { loadTheme, saveTheme, type ThemeMode } from '$lib/theme';
+  import { clearProgress } from '#lib/flashcards.ts';
+  import { getItem, setItem } from '#lib/storage.ts';
+  import { loadTheme, saveTheme, type ThemeMode } from '#lib/theme.ts';
   import {
     DEFAULT_PITCH,
     DEFAULT_RATE,
@@ -31,8 +31,8 @@
     saveVoiceUri,
     saveVolume,
     ttsReady,
-  } from '$lib/tts';
-  import type { TtsEngine } from '$lib/config';
+  } from '#lib/tts.ts';
+  import type { TtsEngine } from '#lib/config.ts';
 
   const PANEL_KEY = 'edge-panel-open';
 

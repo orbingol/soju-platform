@@ -1,4 +1,4 @@
-import { aiApiMode } from '$lib/config';
+import { aiApiMode } from '#lib/config.ts';
 
 import { chatCompletionsClient } from './chat-completions';
 import { conversationsClient } from './conversations';

@@ -35,17 +35,15 @@ def test_request_http_error() -> None:
         hdrs=None,
         fp=io.BytesIO(b"server error"),
     )
-    with patch("urllib.request.urlopen", side_effect=err):
-        with pytest.raises(OllamaError, match="HTTP 500"):
-            _request("http://localhost:11434", "/api/tags")
+    with patch("urllib.request.urlopen", side_effect=err), pytest.raises(OllamaError, match="HTTP 500"):
+        _request("http://localhost:11434", "/api/tags")
 
 
 def test_request_url_error() -> None:
     import urllib.error
 
-    with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("down")):
-        with pytest.raises(OllamaError, match="Cannot reach Ollama"):
-            _request("http://localhost:11434", "/api/tags")
+    with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("down")), pytest.raises(OllamaError, match="Cannot reach Ollama"):
+        _request("http://localhost:11434", "/api/tags")
 
 
 def test_request_invalid_json_body() -> None:
@@ -53,9 +51,8 @@ def test_request_invalid_json_body() -> None:
     response.read.return_value = b"not-json"
     response.__enter__.return_value = response
     response.__exit__.return_value = False
-    with patch("urllib.request.urlopen", return_value=response):
-        with pytest.raises(OllamaError, match="invalid JSON"):
-            _request("http://localhost:11434", "/api/tags")
+    with patch("urllib.request.urlopen", return_value=response), pytest.raises(OllamaError, match="invalid JSON"):
+        _request("http://localhost:11434", "/api/tags")
 
 
 def test_check_available_false_on_error() -> None:
@@ -82,16 +79,14 @@ def test_chat_returns_content() -> None:
 
 def test_chat_empty_content_raises() -> None:
     client = OllamaClient(base_url="http://localhost:11434", model="gemma4:e4b")
-    with patch("soju.llm.ollama._request", return_value={"message": {"content": "  "}}):
-        with pytest.raises(OllamaError, match="empty response"):
-            client.chat([{"role": "user", "content": "hi"}])
+    with patch("soju.llm.ollama._request", return_value={"message": {"content": "  "}}), pytest.raises(OllamaError, match="empty response"):
+        client.chat([{"role": "user", "content": "hi"}])
 
 
 def test_chat_propagates_request_error() -> None:
     client = OllamaClient(base_url="http://localhost:11434", model="gemma4:e4b")
-    with patch("soju.llm.ollama._request", side_effect=OllamaError("fail")):
-        with pytest.raises(OllamaError, match="fail"):
-            client.chat([{"role": "user", "content": "hi"}])
+    with patch("soju.llm.ollama._request", side_effect=OllamaError("fail")), pytest.raises(OllamaError, match="fail"):
+        client.chat([{"role": "user", "content": "hi"}])
 
 
 def test_embed_returns_vector() -> None:
@@ -105,9 +100,8 @@ def test_embed_returns_vector() -> None:
 
 def test_embed_empty_response_raises() -> None:
     client = OllamaClient(base_url="http://localhost:11434", model="nomic-embed-text")
-    with patch("soju.llm.ollama._request", return_value={"embedding": []}):
-        with pytest.raises(OllamaError, match="empty or invalid embedding"):
-            client.embed("hello")
+    with patch("soju.llm.ollama._request", return_value={"embedding": []}), pytest.raises(OllamaError, match="empty or invalid embedding"):
+        client.embed("hello")
 
 
 def test_embed_batch_returns_vectors_in_order() -> None:
@@ -129,6 +123,5 @@ def test_embed_batch_empty_input_short_circuits() -> None:
 
 def test_embed_batch_count_mismatch_raises() -> None:
     client = OllamaClient(base_url="http://localhost:11434", model="nomic-embed-text")
-    with patch("soju.llm.ollama._request", return_value={"embeddings": [[0.1, 0.2]]}):
-        with pytest.raises(OllamaError, match="unexpected number of embeddings"):
-            client.embed_batch(["a", "b"])
+    with patch("soju.llm.ollama._request", return_value={"embeddings": [[0.1, 0.2]]}), pytest.raises(OllamaError, match="unexpected number of embeddings"):
+        client.embed_batch(["a", "b"])

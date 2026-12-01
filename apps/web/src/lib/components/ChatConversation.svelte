@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
-  import { complete, streamCompletion } from '$lib/ai/client';
-  import { clearConversationId } from '$lib/ai/conversation-store';
-  import { buildModelMessages, clearChatMemory, ensureChatMemory, loadChatMemory, needsSummarization, type ChatMemory } from '$lib/chat-context';
-  import { type ChatTurn, loadChatMessages, saveChatMessages } from '$lib/chat';
-  import { formatChatContent } from '$lib/format-chat-content';
-  import { aiDisclaimer } from '$lib/config';
+  import { complete, streamCompletion } from '#lib/ai/client.ts';
+  import { clearConversationId } from '#lib/ai/conversation-store.ts';
+  import { buildModelMessages, clearChatMemory, ensureChatMemory, loadChatMemory, needsSummarization, type ChatMemory } from '#lib/chat-context.ts';
+  import { type ChatTurn, loadChatMessages, saveChatMessages } from '#lib/chat.ts';
+  import { formatChatContent } from '#lib/format-chat-content.ts';
+  import { aiDisclaimer } from '#lib/config.ts';
 
   type ReplyPhase = 'idle' | 'summarizing' | 'thinking' | 'streaming';
 

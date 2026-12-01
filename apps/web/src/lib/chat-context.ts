@@ -1,7 +1,7 @@
-import type { AiCompletionRequest, AiMessage } from '$lib/ai/types';
-import type { ChatTurn } from '$lib/chat';
-import { chatKeepRecent, chatSummarizePrompt, chatSummaryTrigger } from '$lib/config';
-import { getItem, removeItem, setItem } from '$lib/storage';
+import type { AiCompletionRequest, AiMessage } from '#lib/ai/types.ts';
+import type { ChatTurn } from '#lib/chat.ts';
+import { chatKeepRecent, chatSummarizePrompt, chatSummaryTrigger } from '#lib/config.ts';
+import { getItem, removeItem, setItem } from '#lib/storage.ts';
 
 const MEMORY_KEY = 'chat-memory';
 

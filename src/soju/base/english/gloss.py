@@ -172,7 +172,7 @@ def english_for_tense(english: str, tense: str, hangul: str | None = None) -> st
             return f"I will {phrase}."
         else:
             phrase = present
-        if phrase.startswith("do not ") or phrase.startswith("did not "):
+        if phrase.startswith(("do not ", "did not ")):
             return f"I {phrase}."
         return f"I {phrase}."
 

@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 function isLoopbackAddress(address: string): boolean {
   const host = address

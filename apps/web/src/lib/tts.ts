@@ -1,6 +1,6 @@
-import { defaultTtsEngine, localTtsVoice, type TtsEngine } from '$lib/config';
-import { AI_FETCH_TIMEOUT_MS, apiUrl, fetchWithTimeout, HEALTH_FETCH_TIMEOUT_MS, jsonPost, readError } from '$lib/ai/http';
-import { getItem, setItem } from '$lib/storage';
+import { defaultTtsEngine, localTtsVoice, type TtsEngine } from '#lib/config.ts';
+import { AI_FETCH_TIMEOUT_MS, apiUrl, fetchWithTimeout, HEALTH_FETCH_TIMEOUT_MS, jsonPost, readError } from '#lib/ai/http.ts';
+import { getItem, setItem } from '#lib/storage.ts';
 
 const TTS_RATE_KEY = 'tts-rate';
 const TTS_PITCH_KEY = 'tts-pitch';
