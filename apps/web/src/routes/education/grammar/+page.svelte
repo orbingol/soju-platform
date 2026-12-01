@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 
   let { data } = $props();
 </script>
@@ -13,7 +13,7 @@
 
 <section class="grammar-category-cards">
   {#each data.categories as category (category.id)}
-    <a class="grammar-category-card" href="{base}/education/grammar/{category.slug}/">
+    <a class="grammar-category-card" href={resolve(`education/grammar/${category.slug}/`)}>
       <h2>{category.label}</h2>
       <p>{category.description}</p>
       <span class="grammar-category-card-cta">Browse {category.label.toLowerCase()} →</span>

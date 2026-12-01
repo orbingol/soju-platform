@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 </script>
 
 <svelte:head>
@@ -10,7 +10,7 @@
 <p>Soju (소주) Platform provides references and practice tools for your Korean language learning experience.</p>
 
 <section class="platform-sections" aria-label="Platform sections">
-  <a class="platform-section-card" href="{base}/education/">
+  <a class="platform-section-card" href={resolve('education/')}>
     <span class="platform-section-card__icon" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />

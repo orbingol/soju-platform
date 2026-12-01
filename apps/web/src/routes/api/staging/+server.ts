@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'yaml';
 
-import { getDataDir, stagingDir } from '$lib/data/paths';
-import { devLocalOnlyGuard } from '$lib/server/dev-only';
+import { getDataDir, stagingDir } from '#lib/data/paths.ts';
+import { devLocalOnlyGuard } from '#lib/server/dev-only.ts';
 
 export const prerender = false;
 

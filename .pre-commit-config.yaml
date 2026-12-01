@@ -40,4 +40,4 @@ repos:
       additional_dependencies:
         - prettier@3.10.1
         - prettier-plugin-svelte@3.5.2
-        - svelte@5.56.4
+        - svelte@5.59.2

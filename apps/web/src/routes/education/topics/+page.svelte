@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
 
   let { data } = $props();
 </script>
@@ -14,7 +14,7 @@
 <ul>
   {#each data.topics as topic}
     <li>
-      <a href="{base}/education/topics/{topic.id}/">{topic.label}</a>
+      <a href={resolve(`education/topics/${topic.id}/`)}>{topic.label}</a>
       {#if topic.description}
         — {topic.description}
       {/if}

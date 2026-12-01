@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { loadLevelsConfig } from '$lib/data/loader';
-import { getDataDir } from '$lib/data/paths';
-import type { LevelConfig } from '$lib/data/types';
+import { loadLevelsConfig } from '#lib/data/loader.ts';
+import { getDataDir } from '#lib/data/paths.ts';
+import type { LevelConfig } from '#lib/data/types.ts';
 
 import { cosineSimilarity } from './cosine';
 

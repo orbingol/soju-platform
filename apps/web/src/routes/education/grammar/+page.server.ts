@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 
-import { vocabularyCrumbs, grammarHref } from '$lib/education-nav';
-import { loadGrammarCategories } from '$lib/data/loader';
+import { vocabularyCrumbs, grammarHref } from '#lib/education-nav.ts';
+import { loadGrammarCategories } from '#lib/data/loader.ts';
 
 export const prerender = true;
 

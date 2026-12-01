@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 
-import { aiEnabled } from '$lib/config';
-import { educationCrumbs } from '$lib/education-nav';
-import { loadLevelsConfig, loadPracticeThemes } from '$lib/data/loader';
+import { aiEnabled } from '#lib/config.ts';
+import { educationCrumbs } from '#lib/education-nav.ts';
+import { loadLevelsConfig, loadPracticeThemes } from '#lib/data/loader.ts';
 
 export const prerender = true;
 

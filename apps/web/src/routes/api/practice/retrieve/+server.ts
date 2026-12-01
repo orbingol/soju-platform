@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
-import { getDataDir } from '$lib/data/paths';
-import { PracticeRetrieveError, retrievePractice } from '$lib/practice/retrieve';
-import { devLocalOnlyGuard } from '$lib/server/dev-only';
+import { getDataDir } from '#lib/data/paths.ts';
+import { PracticeRetrieveError, retrievePractice } from '#lib/practice/retrieve.ts';
+import { devLocalOnlyGuard } from '#lib/server/dev-only.ts';
 
 export const prerender = false;
 

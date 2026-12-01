@@ -1,15 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
-  import type { ConjugationColumn, DefaultTableLayout, Example, ResolvedEntry, TopicSection, VerbEntry, VerbTableLayout } from '$lib/data/types';
-  import { matchesVocabularySearch, resolveVerbCell } from '$lib/data/loader';
-  import { sanitizeHtml } from '$lib/sanitize-html';
-  import ExampleCell from '$lib/components/ExampleCell.svelte';
-  import RootCell from '$lib/components/RootCell.svelte';
-  import SpeakButton from '$lib/components/SpeakButton.svelte';
-  import TableSearch from '$lib/components/TableSearch.svelte';
-  import { bindSpeakButtons, isTtsAvailable, showNoTtsBanner } from '$lib/tts';
+  import type { ConjugationColumn, DefaultTableLayout, Example, ResolvedEntry, TopicSection, VerbEntry, VerbTableLayout } from '#lib/data/types.ts';
+  import { matchesVocabularySearch, resolveVerbCell } from '#lib/data/loader.ts';
+  import { sanitizeHtml } from '#lib/sanitize-html.ts';
+  import ExampleCell from '#lib/components/ExampleCell.svelte';
+  import RootCell from '#lib/components/RootCell.svelte';
+  import SpeakButton from '#lib/components/SpeakButton.svelte';
+  import TableSearch from '#lib/components/TableSearch.svelte';
+  import { bindSpeakButtons, isTtsAvailable, showNoTtsBanner } from '#lib/tts.ts';
 
   type Mode = 'verb' | 'default' | 'topic';
 

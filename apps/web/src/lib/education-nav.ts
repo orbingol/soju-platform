@@ -1,16 +1,16 @@
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
-import type { Crumb } from '$lib/components/breadcrumb';
-import type { NavItem } from '$lib/nav';
+import type { Crumb } from '#lib/components/breadcrumb.ts';
+import type { NavItem } from '#lib/nav.ts';
 
-export const educationHref = `${base}/education/`;
-export const vocabularyHref = `${base}/education/vocabulary/`;
-export const wordTypesHref = `${base}/education/words/`;
-export const verbsHref = `${base}/education/words/verbs/`;
-export const topicsHref = `${base}/education/topics/`;
-export const grammarHref = `${base}/education/grammar/`;
-export const flashcardsHref = `${base}/education/flashcards/registry/`;
-export const practiceHref = `${base}/education/practice/`;
+export const educationHref = resolve('education/');
+export const vocabularyHref = resolve('education/vocabulary/');
+export const wordTypesHref = resolve('education/words/');
+export const verbsHref = resolve('education/words/verbs/');
+export const topicsHref = resolve('education/topics/');
+export const grammarHref = resolve('education/grammar/');
+export const flashcardsHref = resolve('education/flashcards/registry/');
+export const practiceHref = resolve('education/practice/');
 
 export function isVocabularyPath(pathname: string): boolean {
   return pathname.includes('/education/vocabulary') || pathname.includes('/education/words') || pathname.includes('/education/topics') || pathname.includes('/education/grammar');
@@ -26,7 +26,7 @@ export function buildEducationNavItems(siteTitle: string, pathname: string, aiEn
     {
       label: `${siteTitle} Education`,
       href: educationHref,
-      current: pathname === educationHref || pathname === `${base}/education`,
+      current: pathname === educationHref || pathname === resolve('/education'),
     },
     {
       label: 'Vocabulary',
@@ -56,7 +56,7 @@ export function buildEducationNavItems(siteTitle: string, pathname: string, aiEn
 }
 
 export function educationCrumbs(...segments: Crumb[]): Crumb[] {
-  return [{ label: 'Home', href: `${base}/` }, { label: 'Education', href: educationHref }, ...segments];
+  return [{ label: 'Home', href: resolve('/') }, { label: 'Education', href: educationHref }, ...segments];
 }
 
 export function vocabularyCrumbs(...segments: Crumb[]): Crumb[] {

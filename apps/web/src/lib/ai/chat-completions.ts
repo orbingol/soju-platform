@@ -1,4 +1,4 @@
-import { aiModel } from '$lib/config';
+import { aiModel } from '#lib/config.ts';
 
 import { AI_FETCH_TIMEOUT_MS, apiUrl, checkServerAvailable, fetchWithTimeout, readError } from './http';
 import { extractChatCompletionText } from './messages';

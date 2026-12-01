@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { aiOfflineMessage, probeAiAvailability } from './availability';
 
-vi.mock('$lib/ai/client', () => ({
+vi.mock('#lib/ai/client.ts', () => ({
   checkAiAvailable: vi.fn(),
 }));
 
-import { checkAiAvailable } from '$lib/ai/client';
+import { checkAiAvailable } from '#lib/ai/client.ts';
 
 describe('ai availability', () => {
   afterEach(() => {

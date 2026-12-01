@@ -2,12 +2,12 @@
   import { untrack } from 'svelte';
   import yaml from 'yaml';
 
-  import AiServiceGate from '$lib/components/AiServiceGate.svelte';
-  import SpeakButton from '$lib/components/SpeakButton.svelte';
-  import { aiDisclaimer } from '$lib/config';
-  import { evaluatePracticeStory, generatePracticeSession, generateStoryTopic, type PracticeExerciseType } from '$lib/practice';
-  import { savePracticeSessionToStaging } from '$lib/practice/client';
-  import { downloadTextFile, normalizePracticeSession, todayIsoDate, type PracticeSessionJson } from '$lib/staging';
+  import AiServiceGate from '#lib/components/AiServiceGate.svelte';
+  import SpeakButton from '#lib/components/SpeakButton.svelte';
+  import { aiDisclaimer } from '#lib/config.ts';
+  import { evaluatePracticeStory, generatePracticeSession, generateStoryTopic, type PracticeExerciseType } from '#lib/practice.ts';
+  import { savePracticeSessionToStaging } from '#lib/practice/client.ts';
+  import { downloadTextFile, normalizePracticeSession, todayIsoDate, type PracticeSessionJson } from '#lib/staging.ts';
 
   let { data } = $props();
 

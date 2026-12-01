@@ -1,5 +1,5 @@
-import { jsonPost, readError } from '$lib/ai/http';
-import type { PracticeSessionJson } from '$lib/staging';
+import { jsonPost, readError } from '#lib/ai/http.ts';
+import type { PracticeSessionJson } from '#lib/staging.ts';
 
 export type PracticeExerciseType = 'sentences' | 'questions' | 'fill_in_blank' | 'story' | 'vocabulary_candidates';
 

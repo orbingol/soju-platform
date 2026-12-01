@@ -2,8 +2,8 @@
   import { onMount } from 'svelte';
   import type { Snippet } from 'svelte';
 
-  import { aiOfflineMessage, probeAiAvailability } from '$lib/ai/availability';
-  import { aiEnabled, sojuApiBaseUrl } from '$lib/config';
+  import { aiOfflineMessage, probeAiAvailability } from '#lib/ai/availability.ts';
+  import { aiEnabled, sojuApiBaseUrl } from '#lib/config.ts';
 
   interface Props {
     featureLabel?: string;

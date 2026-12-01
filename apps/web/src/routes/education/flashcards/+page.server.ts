@@ -1,8 +1,8 @@
 import { redirect } from '@sveltejs/kit';
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
 export const prerender = true;
 
 export const load = () => {
-  redirect(307, `${base}/education/flashcards/registry/`);
+  redirect(307, resolve('education/flashcards/registry/'));
 };

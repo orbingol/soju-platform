@@ -2,19 +2,19 @@
   import '../app.css';
 
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
-  import { base } from '$app/paths';
-  import { page } from '$app/stores';
+  import { browser } from '$app/env';
+  import { resolve } from '$app/paths';
+  import { page } from '$app/state';
 
-  import { ensureClientConfig } from '$lib/ai/client-config';
-  import Breadcrumb from '$lib/components/Breadcrumb.svelte';
-  import type { Crumb } from '$lib/components/breadcrumb';
-  import ChatDock from '$lib/components/ChatDock.svelte';
-  import EdgePanel from '$lib/components/EdgePanel.svelte';
-  import SiteChrome from '$lib/components/SiteChrome.svelte';
-  import SiteFooter from '$lib/components/SiteFooter.svelte';
-  import { buildEducationFallbackCrumbs, buildEducationNavItems, educationHref } from '$lib/education-nav';
-  import { aiEnabled } from '$lib/config';
+  import { ensureClientConfig } from '#lib/ai/client-config.ts';
+  import Breadcrumb from '#lib/components/Breadcrumb.svelte';
+  import type { Crumb } from '#lib/components/breadcrumb.ts';
+  import ChatDock from '#lib/components/ChatDock.svelte';
+  import EdgePanel from '#lib/components/EdgePanel.svelte';
+  import SiteChrome from '#lib/components/SiteChrome.svelte';
+  import SiteFooter from '#lib/components/SiteFooter.svelte';
+  import { buildEducationFallbackCrumbs, buildEducationNavItems, educationHref } from '#lib/education-nav.ts';
+  import { aiEnabled } from '#lib/config.ts';
 
   let { children } = $props();
 
@@ -25,15 +25,15 @@
     void ensureClientConfig();
   });
 
-  const isEducation = $derived($page.url.pathname.includes('/education'));
-  const pathname = $derived($page.url.pathname);
+  const isEducation = $derived(page.url.pathname.includes('/education'));
+  const pathname = $derived(page.url.pathname);
   const section = $derived(pathname.replace(/\/$/, '').split('/').pop() ?? '');
 
   const navItems = $derived(
     isEducation
       ? buildEducationNavItems(siteTitle, pathname, aiEnabled)
       : [
-          { label: siteTitle, href: `${base}/`, current: pathname === `${base}/` || pathname === '/' },
+          { label: siteTitle, href: resolve('/'), current: pathname === resolve('/') || pathname === '/' },
           {
             label: 'Education',
             href: educationHref,
@@ -43,14 +43,14 @@
   );
 
   const crumbs = $derived.by((): Crumb[] => {
-    const fromPage = $page.data.breadcrumbs as Crumb[] | undefined;
+    const fromPage = page.data.breadcrumbs as Crumb[] | undefined;
     if (fromPage?.length) return fromPage;
 
     if (!isEducation) {
       return [{ label: 'Home' }];
     }
 
-    const topicLabel = ($page.data.meta as { label?: string } | undefined)?.label ?? section;
+    const topicLabel = (page.data.meta as { label?: string } | undefined)?.label ?? section;
     return buildEducationFallbackCrumbs(pathname, section, topicLabel);
   });
 </script>
@@ -60,8 +60,8 @@
     <EdgePanel />
   {/if}
 
-  {#if $page.data.chat}
-    <ChatDock chat={$page.data.chat} />
+  {#if page.data.chat}
+    <ChatDock chat={page.data.chat} />
   {/if}
 
   <div class="app-main">

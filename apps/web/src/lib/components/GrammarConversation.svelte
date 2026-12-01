@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { GrammarConversation } from '$lib/data/types';
+  import type { GrammarConversation } from '#lib/data/types.ts';
 
   interface Props {
     conversation: GrammarConversation;

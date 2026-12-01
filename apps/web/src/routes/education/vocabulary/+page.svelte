@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { wordTypesHref, topicsHref, grammarHref } from '$lib/education-nav';
+  import { wordTypesHref, topicsHref, grammarHref } from '#lib/education-nav.ts';
 </script>
 
 <svelte:head>

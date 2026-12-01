@@ -104,12 +104,7 @@ export interface TopicEntryLocal {
 
 export type TopicEntry = TopicEntryRef | TopicEntryLocal;
 
-export type GrammarCategory =
-  | 'particles'
-  | 'time_place'
-  | 'verb_patterns'
-  | 'question_words'
-  | 'connectors';
+export type GrammarCategory = 'particles' | 'time_place' | 'verb_patterns' | 'question_words' | 'connectors';
 
 export interface GrammarCategoryInfo {
   id: GrammarCategory;

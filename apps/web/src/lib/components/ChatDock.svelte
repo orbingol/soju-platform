@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onDestroy, onMount, untrack } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
-  import { aiOfflineMessage, probeAiAvailability } from '$lib/ai/availability';
-  import { applyTutorName, chatTutorLabel, GLOBAL_CHAT_SESSION_KEY, loadChatDockOpen, saveChatDockOpen } from '$lib/chat';
-  import { openChatPopoutWindow } from '$lib/chat-popout';
-  import { aiEnabled, aiModel, aiTutorName, defaultChatSystemPrompt, sojuApiBaseUrl } from '$lib/config';
+  import { aiOfflineMessage, probeAiAvailability } from '#lib/ai/availability.ts';
+  import { applyTutorName, chatTutorLabel, GLOBAL_CHAT_SESSION_KEY, loadChatDockOpen, saveChatDockOpen } from '#lib/chat.ts';
+  import { openChatPopoutWindow } from '#lib/chat-popout.ts';
+  import { aiEnabled, aiModel, aiTutorName, defaultChatSystemPrompt, sojuApiBaseUrl } from '#lib/config.ts';
 
-  import ChatConversation from '$lib/components/ChatConversation.svelte';
+  import ChatConversation from '#lib/components/ChatConversation.svelte';
 
   interface ChatConfig {
     model: string;

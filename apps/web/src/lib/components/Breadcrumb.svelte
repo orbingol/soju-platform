@@ -1,7 +1,5 @@
 <script lang="ts">
-  import { base } from '$app/paths';
-
-  import type { Crumb } from '$lib/components/breadcrumb';
+  import type { Crumb } from '#lib/components/breadcrumb.ts';
 
   interface Props {
     crumbs: Crumb[];

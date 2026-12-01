@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
 
-import { educationCrumbs } from '$lib/education-nav';
-import { buildDeckKey } from '$lib/flashcards';
-import { loadFlashcardDeck, loadTopics } from '$lib/data/loader';
+import { educationCrumbs } from '#lib/education-nav.ts';
+import { buildDeckKey } from '#lib/flashcards.ts';
+import { loadFlashcardDeck, loadTopics } from '#lib/data/loader.ts';
 
 export const prerender = true;
 

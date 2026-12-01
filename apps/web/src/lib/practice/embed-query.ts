@@ -1,5 +1,5 @@
-import { AI_FETCH_TIMEOUT_MS, apiUrl, fetchWithTimeout, readError } from '$lib/ai/http';
-import { aiEmbedModel } from '$lib/config';
+import { AI_FETCH_TIMEOUT_MS, apiUrl, fetchWithTimeout, readError } from '#lib/ai/http.ts';
+import { aiEmbedModel } from '#lib/config.ts';
 
 /**
  * Embed free-form text via OpenAI-compatible ``/v1/embeddings`` (browser → Soju API).

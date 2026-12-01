@@ -1,5 +1,5 @@
-import { checkAiAvailable } from '$lib/ai/client';
-import { sojuApiBaseUrl } from '$lib/config';
+import { checkAiAvailable } from '#lib/ai/client.ts';
+import { sojuApiBaseUrl } from '#lib/config.ts';
 
 export type AiAvailabilityState = { checking: boolean; available: boolean };
 

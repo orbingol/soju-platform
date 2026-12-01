@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { aiEnabled } from '$lib/config';
-  import { flashcardsHref, practiceHref, vocabularyHref } from '$lib/education-nav';
+  import { aiEnabled } from '#lib/config.ts';
+  import { flashcardsHref, practiceHref, vocabularyHref } from '#lib/education-nav.ts';
 </script>
 
 <svelte:head>

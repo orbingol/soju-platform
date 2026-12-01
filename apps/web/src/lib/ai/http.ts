@@ -1,4 +1,4 @@
-import { sojuApiBaseUrl } from '$lib/config';
+import { sojuApiBaseUrl } from '#lib/config.ts';
 
 /** Default timeout for AI complete/stream requests. */
 export const AI_FETCH_TIMEOUT_MS = 60_000;

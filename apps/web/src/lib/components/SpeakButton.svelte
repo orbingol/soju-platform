@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { speak } from '$lib/tts';
+  import { speak } from '#lib/tts.ts';
 
   interface Props {
     text: string;

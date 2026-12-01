@@ -1,6 +1,6 @@
 <script lang="ts">
-  import VocabularyTable from '$lib/components/VocabularyTable.svelte';
-  import type { DefaultTableLayout, TopicSection } from '$lib/data/types';
+  import VocabularyTable from '#lib/components/VocabularyTable.svelte';
+  import type { DefaultTableLayout, TopicSection } from '#lib/data/types.ts';
 
   let { data } = $props();
 </script>

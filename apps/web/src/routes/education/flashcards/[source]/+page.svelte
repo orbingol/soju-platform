@@ -1,5 +1,5 @@
 <script lang="ts">
-  import FlashcardDeck from '$lib/components/FlashcardDeck.svelte';
+  import FlashcardDeck from '#lib/components/FlashcardDeck.svelte';
 
   let { data } = $props();
 </script>

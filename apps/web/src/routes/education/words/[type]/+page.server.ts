@@ -1,9 +1,9 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { EntryGenerator, PageServerLoad } from './$types';
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
-import { vocabularyCrumbs, wordTypesHref } from '$lib/education-nav';
-import { loadTopics, loadTypePage, typeSlugsForPrerender } from '$lib/data/loader';
+import { vocabularyCrumbs, wordTypesHref } from '#lib/education-nav.ts';
+import { loadTopics, loadTypePage, typeSlugsForPrerender } from '#lib/data/loader.ts';
 
 export const prerender = true;
 
@@ -21,7 +21,7 @@ export const entries: EntryGenerator = () => {
 export const load: PageServerLoad = ({ params }) => {
   const topicIds = new Set(loadTopics().map((t) => t.id));
   if (topicIds.has(params.type)) {
-    redirect(301, `${base}/education/topics/${params.type}/`);
+    redirect(301, resolve(`education/topics/${params.type}/`));
   }
 
   try {

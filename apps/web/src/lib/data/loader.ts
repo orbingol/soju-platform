@@ -2,18 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'yaml';
 
-import {
-  assertSafeSlug,
-  contentDir,
-  displayDataPath,
-  getDataDir,
-  grammarDir,
-  practiceDir,
-  registryDir,
-  resolveUnder,
-  topicsDir,
-  verbsDir
-} from './paths';
+import { assertSafeSlug, contentDir, displayDataPath, getDataDir, grammarDir, practiceDir, registryDir, resolveUnder, topicsDir, verbsDir } from './paths';
 import type {
   ConjugationColumn,
   DefaultTableLayout,
@@ -33,7 +22,7 @@ import type {
   VerbEntry,
   VerbTableLayout,
   VocabularyEntry,
-  VocabularyType
+  VocabularyType,
 } from './types';
 
 const HIDDEN_TYPE_SLUGS = new Set(['phrases']);
@@ -65,10 +54,7 @@ function readYaml<T>(filePath: string, dataDir: string): T {
 }
 
 export function loadTypes(dataDir = getDataDir()): VocabularyType[] {
-  const data = readYaml<{ types: VocabularyType[] }>(
-    path.join(registryDir(dataDir), 'types.yaml'),
-    dataDir,
-  );
+  const data = readYaml<{ types: VocabularyType[] }>(path.join(registryDir(dataDir), 'types.yaml'), dataDir);
   return data.types;
 }
 
@@ -93,10 +79,7 @@ function defaultExamplesFor(vocabId: string, store: Record<string, unknown>): Ex
   return defaults as Example[];
 }
 
-function topicExamplesFor(
-  vocab: VocabularyEntry,
-  store: Record<string, unknown>
-): Example[] {
+function topicExamplesFor(vocab: VocabularyEntry, store: Record<string, unknown>): Example[] {
   const defaults = defaultExamplesFor(vocab.id, store);
   if (defaults.length > 0) return defaults;
   if (vocab.type !== 'verb') return [];
@@ -115,10 +98,7 @@ function topicExamplesFor(
   return [];
 }
 
-function verbExamplesFor(
-  vocabId: string,
-  store: Record<string, unknown>
-): Record<string, Record<string, Example[]>> | undefined {
+function verbExamplesFor(vocabId: string, store: Record<string, unknown>): Record<string, Record<string, Example[]>> | undefined {
   const entry = store[vocabId];
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return undefined;
   const obj = entry as Record<string, unknown>;
@@ -135,10 +115,7 @@ function verbExamplesFor(
 export function loadTypeTable(typeId: string, dataDir = getDataDir()): VerbTableLayout | DefaultTableLayout {
   assertSafeSlug(typeId, 'type id');
   const content = contentDir(dataDir);
-  const specialized =
-    typeId === 'verb'
-      ? resolveUnder(content, 'verbs', 'table.yaml')
-      : resolveUnder(content, typeId, 'table.yaml');
+  const specialized = typeId === 'verb' ? resolveUnder(content, 'verbs', 'table.yaml') : resolveUnder(content, typeId, 'table.yaml');
   if (fs.existsSync(specialized)) {
     return readYaml<VerbTableLayout>(specialized, dataDir);
   }
@@ -155,28 +132,17 @@ export function loadTopicTable(topicId: string, dataDir = getDataDir()): Default
   return readYaml<DefaultTableLayout>(resolveUnder(topics, 'table.yaml'), dataDir);
 }
 
-function loadAllVerbForms(
-  dataDir: string
-): Record<string, Record<string, Record<string, string>>> {
+function loadAllVerbForms(dataDir: string): Record<string, Record<string, Record<string, string>>> {
   const verbs = verbsDir(dataDir);
-  const manifest = readYaml<{ forms: Record<string, string> }>(
-    path.join(verbs, 'manifest.yaml'),
-    dataDir,
-  );
+  const manifest = readYaml<{ forms: Record<string, string> }>(path.join(verbs, 'manifest.yaml'), dataDir);
   const byTense: Record<string, Record<string, Record<string, string>>> = {};
   for (const [tense, rel] of Object.entries(manifest.forms)) {
-    byTense[tense] = readYaml<Record<string, Record<string, string>>>(
-      resolveUnder(verbs, rel),
-      dataDir,
-    );
+    byTense[tense] = readYaml<Record<string, Record<string, string>>>(resolveUnder(verbs, rel), dataDir);
   }
   return byTense;
 }
 
-function resolveVerbForms(
-  vocabId: string,
-  formsByTense: Record<string, Record<string, Record<string, string>>>
-): Record<string, Record<string, string>> {
+function resolveVerbForms(vocabId: string, formsByTense: Record<string, Record<string, Record<string, string>>>): Record<string, Record<string, string>> {
   const forms: Record<string, Record<string, string>> = {};
   for (const [tense, file] of Object.entries(formsByTense)) {
     if (file[vocabId]) {
@@ -186,11 +152,7 @@ function resolveVerbForms(
   return forms;
 }
 
-function resolveEntry(
-  entry: TopicEntry,
-  vocabularyById: Map<string, VocabularyEntry>,
-  examplesStore: Record<string, unknown>
-): ResolvedEntry {
+function resolveEntry(entry: TopicEntry, vocabularyById: Map<string, VocabularyEntry>, examplesStore: Record<string, unknown>): ResolvedEntry {
   if ('ref' in entry) {
     const vocab = vocabularyById.get(entry.ref);
     if (!vocab) {
@@ -202,7 +164,7 @@ function resolveEntry(
       romanization: vocab.romanization,
       english: vocab.english,
       type: vocab.type,
-      examples: topicExamplesFor(vocab, examplesStore)
+      examples: topicExamplesFor(vocab, examplesStore),
     };
   }
   const local = entry as TopicEntryLocal;
@@ -212,7 +174,7 @@ function resolveEntry(
     romanization: local.romanization,
     english: local.english,
     type: local.type ?? 'noun',
-    examples: local.examples
+    examples: local.examples,
   };
 }
 
@@ -234,14 +196,14 @@ export function loadTypePage(typeSlug: string, dataDir = getDataDir()) {
       ...entry,
       type: 'verb',
       forms: resolveVerbForms(entry.id, formsByTense),
-      examples: verbExamplesFor(entry.id, examplesStore)
+      examples: verbExamplesFor(entry.id, examplesStore),
     }));
     return { type, entries: verbs, table: table as VerbTableLayout };
   }
 
   const resolved: ResolvedEntry[] = entries.map((entry) => ({
     ...entry,
-    examples: defaultExamplesFor(entry.id, examplesStore)
+    examples: defaultExamplesFor(entry.id, examplesStore),
   }));
 
   return { type, entries: resolved, table: table as DefaultTableLayout };
@@ -255,7 +217,7 @@ export function loadTopics(dataDir = getDataDir()): TopicMeta[] {
   return Object.entries(manifest.topics).map(([id, topic]) => ({
     id,
     label: topic.label,
-    description: topic.description
+    description: topic.description,
   }));
 }
 
@@ -281,24 +243,21 @@ export function loadTopicPage(topicId: string, dataDir = getDataDir()) {
     id: section.id,
     label: section.label,
     description: section.description,
-    entries: section.entries.map((entry) => resolveEntry(entry, vocabularyById, examplesStore))
+    entries: section.entries.map((entry) => resolveEntry(entry, vocabularyById, examplesStore)),
   }));
 
   return {
     meta: {
       id: topicId,
       label: meta.label,
-      description: meta.description
+      description: meta.description,
     },
     sections,
-    table
+    table,
   };
 }
 
-export function loadFlashcardDeck(
-  source: string,
-  dataDir = getDataDir()
-): Array<{ id: string; hangul: string; romanization: string; english: string; source: string }> {
+export function loadFlashcardDeck(source: string, dataDir = getDataDir()): Array<{ id: string; hangul: string; romanization: string; english: string; source: string }> {
   if (source === 'registry') {
     return loadVocabulary(dataDir)
       .filter((entry) => entry.type !== 'verb' && isBrowsableVocabulary(entry))
@@ -307,7 +266,7 @@ export function loadFlashcardDeck(
         hangul: entry.hangul,
         romanization: entry.romanization,
         english: entry.english,
-        source: 'registry'
+        source: 'registry',
       }));
   }
 
@@ -319,15 +278,11 @@ export function loadFlashcardDeck(
     hangul: entry.hangul,
     romanization: entry.romanization,
     english: entry.english,
-    source
+    source,
   }));
 }
 
-export function resolveVerbCell(
-  verb: VerbEntry,
-  sectionId: string,
-  column: ConjugationColumn
-): { form: string; examples: Example[] } {
+export function resolveVerbCell(verb: VerbEntry, sectionId: string, column: ConjugationColumn): { form: string; examples: Example[] } {
   const tenseForms = verb.forms[sectionId] ?? {};
   const tenseExamples = verb.examples?.[sectionId] ?? {};
 
@@ -349,7 +304,7 @@ export function resolveVerbCell(
 
   return {
     form: tenseForms[column.variant] ?? '',
-    examples: tenseExamples[column.variant] ?? []
+    examples: tenseExamples[column.variant] ?? [],
   };
 }
 
@@ -357,10 +312,7 @@ function normalizeSearch(text: string): string {
   return text.toLowerCase().replace(/-/g, '');
 }
 
-export function matchesVocabularySearch(
-  entry: { hangul: string; romanization: string; english: string; forms?: Record<string, Record<string, string>> },
-  query: string
-): boolean {
+export function matchesVocabularySearch(entry: { hangul: string; romanization: string; english: string; forms?: Record<string, Record<string, string>> }, query: string): boolean {
   const q = query.trim();
   if (!q) return true;
   const qLower = q.toLowerCase();
@@ -390,45 +342,40 @@ const GRAMMAR_CATEGORIES: GrammarCategoryInfo[] = [
     slug: 'particles',
     label: 'Particles',
     description:
-      'Little words that stick to nouns to show their job in the sentence — like “and/with”, “also”, “to someone”, or “by bus”. Korean uses particles instead of changing word order as much as English does.'
+      'Little words that stick to nouns to show their job in the sentence — like “and/with”, “also”, “to someone”, or “by bus”. Korean uses particles instead of changing word order as much as English does.',
   },
   {
     id: 'time_place',
     slug: 'time-place',
     label: 'Time & place',
-    description:
-      'Patterns for when and where: “from … to …”, “for/during/while”, “after”, and floor numbers. They help you talk about schedules, duration, and locations.'
+    description: 'Patterns for when and where: “from … to …”, “for/during/while”, “after”, and floor numbers. They help you talk about schedules, duration, and locations.',
   },
   {
     id: 'verb_patterns',
     slug: 'verb-patterns',
     label: 'Verb patterns',
     description:
-      'Endings and helpers that attach to verbs: making activity verbs with 하다, saying what you want (-고 싶어요), asking politely (-세요), or telling someone not to (-지 마세요).'
+      'Endings and helpers that attach to verbs: making activity verbs with 하다, saying what you want (-고 싶어요), asking politely (-세요), or telling someone not to (-지 마세요).',
   },
   {
     id: 'question_words',
     slug: 'question-words',
     label: 'Question words',
-    description:
-      'Words that ask for information: what, when, why, how, and how long. Combine them with the patterns above to ask real questions in conversation.'
+    description: 'Words that ask for information: what, when, why, how, and how long. Combine them with the patterns above to ask real questions in conversation.',
   },
   {
     id: 'connectors',
     slug: 'connectors',
     label: 'Connectors',
-    description:
-      'Words that link ideas between sentences — “and then”, “but”, “in that case”. They make conversation flow instead of sounding like a list of separate lines.'
-  }
+    description: 'Words that link ideas between sentences — “and then”, “but”, “in that case”. They make conversation flow instead of sounding like a list of separate lines.',
+  },
 ];
 
 export function loadGrammarCategories(): GrammarCategoryInfo[] {
   return GRAMMAR_CATEGORIES;
 }
 
-export function resolveGrammarCategory(
-  idOrSlug: string
-): GrammarCategoryInfo | undefined {
+export function resolveGrammarCategory(idOrSlug: string): GrammarCategoryInfo | undefined {
   return GRAMMAR_CATEGORIES.find((c) => c.id === idOrSlug || c.slug === idOrSlug);
 }
 
@@ -464,14 +411,11 @@ export function loadGrammarPatterns(dataDir = getDataDir()): GrammarPatternMeta[
     english: pattern.english,
     category: pattern.category,
     description: pattern.description,
-    path: pattern.path
+    path: pattern.path,
   }));
 }
 
-export function loadGrammarPatternsByCategory(
-  category: GrammarCategory,
-  dataDir = getDataDir()
-): GrammarPatternMeta[] {
+export function loadGrammarPatternsByCategory(category: GrammarCategory, dataDir = getDataDir()): GrammarPatternMeta[] {
   return loadGrammarPatterns(dataDir).filter((p) => p.category === category);
 }
 
@@ -486,10 +430,7 @@ export function loadGrammarPatternPage(patternId: string, dataDir = getDataDir()
 }
 
 export function loadPracticeThemes(dataDir = getDataDir()): PracticeTheme[] {
-  const data = readYaml<{ themes: PracticeTheme[] }>(
-    path.join(practiceDir(dataDir), 'themes.yaml'),
-    dataDir
-  );
+  const data = readYaml<{ themes: PracticeTheme[] }>(path.join(practiceDir(dataDir), 'themes.yaml'), dataDir);
   return data.themes;
 }
 
@@ -514,7 +455,7 @@ export function loadLevelsConfig(dataDir = getDataDir()): LevelsConfig {
     description: level.description,
     guidance: level.guidance,
     grammarSummary: level.grammar_summary,
-    includeLevels: level.include_levels
+    includeLevels: level.include_levels,
   }));
 
   return { default: raw.default, levels };
@@ -526,11 +467,7 @@ export function buildVocabularySummary(dataDir = getDataDir()): {
 } {
   const vocabulary = loadVocabulary(dataDir);
   // Practice/chat use the full registry, including hidden grammar phrases.
-  const words = vocabulary
-    .filter((e) => e.type !== 'verb')
-    .map((e) => ({ hangul: e.hangul, romanization: e.romanization, english: e.english }));
-  const verbs = vocabulary
-    .filter((e) => e.type === 'verb')
-    .map((e) => ({ hangul: e.hangul, romanization: e.romanization, english: e.english }));
+  const words = vocabulary.filter((e) => e.type !== 'verb').map((e) => ({ hangul: e.hangul, romanization: e.romanization, english: e.english }));
+  const verbs = vocabulary.filter((e) => e.type === 'verb').map((e) => ({ hangul: e.hangul, romanization: e.romanization, english: e.english }));
   return { words, verbs };
 }

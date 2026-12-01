@@ -1,4 +1,4 @@
-import { getItem, removeItem, setItem } from '$lib/storage';
+import { getItem, removeItem, setItem } from '#lib/storage.ts';
 
 function storageKey(sessionKey: string): string {
   return `ai-conversation:${sessionKey}`;
