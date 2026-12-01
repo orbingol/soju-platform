@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Annotated, Optional
+from typing import Annotated
 
 import typer
 
@@ -32,14 +32,14 @@ _LEVEL_HELP = "Course level id from levels.yaml (omit to leave new words unassig
 def words(
     topic: Annotated[str, typer.Option("--topic", help="Topic id from topics manifest")],
     dry_run: Annotated[bool, flag("--dry-run")] = False,
-    section: Annotated[Optional[str], typer.Option("--section", help="Section id within the topic (required if multiple)")] = None,
-    file: Annotated[Optional[Path], typer.Option("--file", help="Plain-text word list file")] = None,
+    section: Annotated[str | None, typer.Option("--section", help="Section id within the topic (required if multiple)")] = None,
+    file: Annotated[Path | None, typer.Option("--file", help="Plain-text word list file")] = None,
     stdin_json: Annotated[bool, flag("--stdin-json", help="Read JSON records from stdin")] = False,
     from_staging: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option("--from-staging", help="Staging YAML file path"),
     ] = None,
-    level: Annotated[Optional[str], typer.Option("--level", help=_LEVEL_HELP)] = None,
+    level: Annotated[str | None, typer.Option("--level", help=_LEVEL_HELP)] = None,
 ) -> None:
     """Import words into a topic."""
     report = ImportReport()
@@ -95,9 +95,9 @@ def words(
 @app.command("verbs")
 def verbs(
     dry_run: Annotated[bool, flag("--dry-run")] = False,
-    file: Annotated[Optional[Path], typer.Option("--file", help="Not supported without --stdin-json")] = None,
+    file: Annotated[Path | None, typer.Option("--file", help="Not supported without --stdin-json")] = None,
     stdin_json: Annotated[bool, flag("--stdin-json", help="Read JSON records from stdin")] = False,
-    level: Annotated[Optional[str], typer.Option("--level", help=_LEVEL_HELP)] = None,
+    level: Annotated[str | None, typer.Option("--level", help=_LEVEL_HELP)] = None,
 ) -> None:
     """Import verbs."""
     report = ImportReport()

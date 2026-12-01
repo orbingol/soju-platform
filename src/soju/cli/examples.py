@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import sys
-from typing import Annotated, Literal, Optional
+from typing import Annotated, Literal
 
 import typer
 
@@ -44,7 +44,7 @@ def fill_examples_cmd(
         flag("--local", help="Generate examples with local Korean 1A/1B templates (no Ollama)"),
     ] = False,
     level: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--level",
             help="Course level (default: SOJU_LANGUAGE_LEVEL or 1A; see data/content/levels.yaml)",
@@ -76,7 +76,7 @@ def fill_examples_cmd(
     ] = "fill-empty",
     verbose: Annotated[bool, flag("--verbose")] = False,
     limit: Annotated[
-        Optional[int],
+        int | None,
         typer.Option("--limit", help="Process only the first N entries (testing)"),
     ] = None,
     dry_run: Annotated[bool, flag("--dry-run")] = False,

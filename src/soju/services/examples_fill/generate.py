@@ -9,10 +9,10 @@ from typing import Any
 from soju.core.logging import get_logger
 from soju.core.models import EXAMPLE_TENSES as TENSES
 from soju.core.models import EXAMPLE_VARIANTS as VARIANTS
-from soju.languages.plugins import get_language
 from soju.languages.contracts import PromptProvider
+from soju.languages.plugins import get_language
 from soju.levels import LanguageLevel
-from soju.llm.base import LlmClient, LlmError
+from soju.llm.base import LlmClient
 from soju.llm.jsonutil import parse_json_content
 from soju.registry.examples import verb_examples_complete
 from soju.services.examples_fill.types import ProgressFn, noop_progress
@@ -102,18 +102,15 @@ def _chat_json(
         len(system),
         len(user),
     )
-    try:
-        content = llm.chat(
-            [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-            json_mode=True,
-            temperature=temperature,
-            num_predict=8192,
-        )
-    except LlmError:
-        raise
+    content = llm.chat(
+        [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        json_mode=True,
+        temperature=temperature,
+        num_predict=8192,
+    )
     if verbose:
         log(content)
     try:

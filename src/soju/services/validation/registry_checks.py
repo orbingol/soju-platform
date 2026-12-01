@@ -46,7 +46,7 @@ def validate_registry(root=None) -> list[str]:
     vocab_by_id = vocabulary_by_id(root)
     manifest = load_topics_manifest(root)
 
-    for topic_id, _meta in manifest.get("topics", {}).items():
+    for topic_id in manifest.get("topics", {}):
         if topic_id in type_slugs:
             errors.append(f"topic id '{topic_id}' collides with type slug")
         topic = load_topic(topic_id, root)

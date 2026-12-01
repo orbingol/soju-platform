@@ -7,6 +7,7 @@ import json
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
 from soju.base.plugins import get_base_language
 from soju.core.text import parse_import_line
 from soju.core.yaml_io import load_yaml, new_id

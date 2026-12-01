@@ -15,7 +15,7 @@ async def require_json_object(request: Request) -> dict[str, Any]:
     """Parse the request body as a JSON object or raise HTTP 400."""
     try:
         body = await request.json()
-    except Exception as exc:  # noqa: BLE001 - invalid JSON from client
+    except Exception as exc:
         raise HTTPException(status_code=400, detail="Request body must be JSON") from exc
     if not isinstance(body, dict):
         raise HTTPException(status_code=400, detail="Request body must be a JSON object")

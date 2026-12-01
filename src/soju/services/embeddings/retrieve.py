@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -102,7 +103,7 @@ def _clamp_count(value: int | None, fallback: int) -> int:
 
 
 def _validate_query_vector(query_vector: list[float]) -> None:
-    if not query_vector or not all(isinstance(value, (int, float)) and value == value for value in query_vector):
+    if not query_vector or not all(isinstance(value, (int, float)) and not (isinstance(value, float) and math.isnan(value)) for value in query_vector):
         raise PracticeRetrieveError("queryVector must be a non-empty array of numbers.", 400)
 
 

@@ -219,7 +219,7 @@ def test_practice_generate_blocks_unsafe_topic(client: TestClient) -> None:
 
 
 def test_practice_generate_ok(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    async def fake_generate(self, **_kwargs):  # noqa: ANN001
+    async def fake_generate(self, **_kwargs):
         return {"sentences": [{"hangul": "커피요.", "english": "Coffee please."}]}
 
     monkeypatch.setattr("soju.backend.routes.practice.PracticeService.generate", fake_generate)
@@ -237,7 +237,7 @@ def test_practice_generate_ok(client: TestClient, monkeypatch: pytest.MonkeyPatc
 
 
 def test_practice_evaluate_story_ok(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    async def fake_evaluate(self, **_kwargs):  # noqa: ANN001
+    async def fake_evaluate(self, **_kwargs):
         return {"feedback": "Nice short answer."}
 
     monkeypatch.setattr("soju.backend.routes.practice.PracticeService.evaluate_story", fake_evaluate)
@@ -255,7 +255,7 @@ def test_practice_evaluate_story_ok(client: TestClient, monkeypatch: pytest.Monk
 
 
 def test_practice_story_topic_ok(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    async def fake_topic(self, **_kwargs):  # noqa: ANN001
+    async def fake_topic(self, **_kwargs):
         return {"topic": "What did you order at the café yesterday?"}
 
     monkeypatch.setattr("soju.backend.routes.practice.PracticeService.generate_story_topic", fake_topic)

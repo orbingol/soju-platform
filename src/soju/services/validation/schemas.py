@@ -76,6 +76,7 @@ def validate_schemas(root: Path | None = None) -> list[str]:
                 capture_output=True,
                 text=True,
                 timeout=120,
+                check=False,
             )
         except FileNotFoundError:
             errors.append(f"{name}: check-jsonschema is not installed or not on PATH (install project deps with `uv sync`).")

@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import os
-from typing import Annotated, Optional
+from typing import Annotated
 
 import typer
 
@@ -31,7 +31,7 @@ app = make_app(
 @app.callback()
 def _root(
     language: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--language",
             "-L",

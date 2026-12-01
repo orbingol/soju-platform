@@ -5,11 +5,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from soju.services.validation.alignment import has_variant, validate_alignment
-from tests.constants import VERB_ID
 from soju.core.yaml_io import load_yaml
 from soju.registry.verbs import load_verb_forms_file, save_verb_forms_file, verb_table_path
 from soju.registry.vocabulary import vocabulary_by_type
+from soju.services.validation.alignment import has_variant, validate_alignment
+from tests.constants import VERB_ID
 
 
 def test_validate_alignment_ok(data_root: Path) -> None:

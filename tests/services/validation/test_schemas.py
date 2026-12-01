@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from soju.services.validation.schemas import SCHEMA_FILES, validate_schemas
 from soju.registry.targets import glob_validate_targets
+from soju.services.validation.schemas import SCHEMA_FILES, validate_schemas
 
 
 def test_validate_schemas_maps_all_target_keys(data_root: Path) -> None:

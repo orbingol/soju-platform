@@ -14,7 +14,7 @@ from soju.backend.abstract.tts import TtsError
 def speed_to_edge_rate(speed: float) -> str:
     """Map a Soju speed multiplier to an edge-tts rate string (e.g. ``+20%``)."""
     # edge-tts expects e.g. "+20%" / "-30%"; Soju slider is typically 0.25–1.5.
-    percent = int(round((speed - 1.0) * 100))
+    percent = round((speed - 1.0) * 100)
     percent = max(-50, min(100, percent))
     return f"{percent:+d}%"
 
@@ -45,7 +45,7 @@ class EdgeTtsEngine:
                 audio = out_path.read_bytes()
         except TtsError:
             raise
-        except Exception as exc:  # noqa: BLE001 - surface provider errors to the route layer
+        except Exception as exc:
             raise TtsError(str(exc) or "edge-tts failed") from exc
 
         return audio, "audio/mpeg"

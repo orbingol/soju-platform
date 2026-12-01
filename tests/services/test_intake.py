@@ -5,12 +5,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from soju.services.intake import ImportReport, ImportSession, import_verb_record, import_word_record
-from tests.constants import WORD_ID
 from soju.registry.examples import load_examples_store
 from soju.registry.topics import load_topic, save_topic
 from soju.registry.verbs import load_verb_forms_file
 from soju.registry.vocabulary import load_vocabulary
+from soju.services.intake import ImportReport, ImportSession, import_verb_record, import_word_record
+from tests.constants import WORD_ID
 
 
 def test_import_word_record_adds_and_refs(data_root: Path) -> None:

@@ -248,7 +248,7 @@ def conjugate_verb(hangul: str) -> TenseForms:
     if root in _ROOT_FORMS:
         return _attach(prefix, _ROOT_FORMS[root])
     if root == "다":
-        return _generic_da_forms(prefix, hangul[: -len("다")] if hangul.endswith("다") else hangul)
+        return _generic_da_forms(prefix, hangul.removesuffix("다"))
     return _generic_da_forms(prefix, root.rstrip("다"))
 
 
