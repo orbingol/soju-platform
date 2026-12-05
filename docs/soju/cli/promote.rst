@@ -24,4 +24,4 @@
    uv run soju promote --topic family
    uv run soju promote --topic family --dry-run
 
-**AI commands:** ``promote-local``
+**Skills:** ``app-promote-local``

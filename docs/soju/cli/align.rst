@@ -27,4 +27,4 @@ tense must be present; **examples are optional** (verbs may be forms-only).
    uv run soju align
    uv run poe validate-align
 
-**AI commands:** none (automatic in ``poe validate``).
+**Skills:** none (automatic in ``poe validate``).
