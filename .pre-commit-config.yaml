@@ -35,6 +35,8 @@ repos:
     - id: prettier-web
       name: prettier (apps/web)
       language: node
+      # nodeenv's default "latest" is the first dist-index entry, including prereleases.
+      language_version: lts
       entry: bash scripts/pre-commit-prettier.sh
       files: ^apps/web/.*\.(js|ts|css|html|json|svelte)$
       additional_dependencies:
