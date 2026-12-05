@@ -13,7 +13,8 @@ covers, among other things:
   ``src/soju/services/``).
 - The default workflow: sync the environment, make focused changes, validate after any
   ``data/`` change, run web tests in Docker when touching ``apps/web/src/lib/``.
-- Skills in ``.agents/skills/`` for vocabulary imports.
+- Skills in ``.agents/skills/`` for vocabulary imports and for commits, pull requests,
+  version bumps, and host checks.
 
 Local overrides
 -----------------

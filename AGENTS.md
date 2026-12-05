@@ -172,3 +172,7 @@ Or: `docker compose run --rm --no-deps backend poe validate`
 - `app-promote-local` — promote `local: true` topic entries into the registry
 - `app-translate-words` — turn a word list into import JSON with Ollama, then import
 - `app-embed-index` — rebuild the Practice embedding cache
+- `tool-commit-changes` — split work into ordered commits on a branch
+- `tool-create-pull-request` — open a draft pull request after pre-commit passes, push follow-up commits when one exists, and leave the merge to the user
+- `tool-bump-versions` — action SHAs, pre-commit hook revisions, and image tags
+- `tool-dependency-check` — host git, GitHub CLI, uv, and Docker Compose
