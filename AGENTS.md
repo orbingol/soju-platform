@@ -73,7 +73,6 @@ One console entry is installed by `uv sync`: **`soju`**. Invoke as `uv run soju 
 
 - [README.md](README.md) — project overview (non-technical)
 - `docs/soju/` — Sphinx user guide (Furo, `.rst`): `development/` + `cli/`; `uv run poe docs` / `docs-serve`
-- `.ai/commands/` — slash-command workflows that parse input and call `soju import` / `soju promote` / `soju embed-index` / `soju translate-words`
 
 ## Default workflow
 
@@ -157,23 +156,23 @@ uv run poe validate
 
 Or: `docker compose run --rm --no-deps backend poe validate`
 
-### AI slash commands (`.ai/commands/`)
-
-| Command | CLI |
-|---------|-----|
-| `import-words` | `soju import words --topic common --stdin-json` |
-| `import-words-to` | `soju import words --topic <id> --stdin-json` |
-| `import-verbs` | `soju import verbs --stdin-json` |
-| `import-staging` | `soju import words --from-staging …` |
-| `promote-local` | `soju promote --topic <id>` |
-| `translate-words` | `soju translate-words --file …` → `soju import words … --stdin-json` |
-| `embed-index` | `soju embed-index` |
-
-Read the matching `.ai/commands/*.md` file before running.
-
 ## Tasks common to all workflows
 
 - Run `uv run poe validate` after any change under `data/`.
 - Web unit tests: `apps/web/src/lib/` (`*.test.ts`); run in Docker: `docker compose exec web npm test` (or `docker compose run --rm web npm test`).
 - Python unit tests: `uv run poe test`.
 - Prefer the catalog above; expand flags/options from `docs/soju/cli/` or `uv run soju <subcommand> --help`.
+
+## Skills
+
+- `app-import-words` — parse a word list and import it into the common topic
+- `app-import-words-to` — same import into a named topic
+- `app-import-verbs` — parse a verb list and import full conjugations
+- `app-import-staging` — import reviewed staging vocabulary into a topic
+- `app-promote-local` — promote `local: true` topic entries into the registry
+- `app-translate-words` — turn a word list into import JSON with Ollama, then import
+- `app-embed-index` — rebuild the Practice embedding cache
+- `tool-commit-changes` — split work into ordered commits on a branch
+- `tool-create-pull-request` — open a draft pull request after pre-commit passes, push follow-up commits when one exists, and leave the merge to the user
+- `tool-bump-versions` — action SHAs, pre-commit hook revisions, and image tags
+- `tool-dependency-check` — host git, GitHub CLI, uv, and Docker Compose

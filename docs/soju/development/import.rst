@@ -40,14 +40,14 @@ instead of straight into the registry:
 4. Or, for entries already marked ``local: true`` on a topic, promote them into the
    registry with ``soju promote --topic <id>`` (``--dry-run`` first is recommended).
 
-AI-assisted workflow
-----------------------
+Agent skills
+------------
 
-The slash commands under ``.ai/commands/`` (``import-words``, ``import-words-to``,
-``import-verbs``, ``import-staging``, ``promote-local``, ``translate-words``,
-``embed-index``) parse free-form input, call the matching ``soju`` CLI, and run
-validation where appropriate — read the matching ``.ai/commands/*.md`` file before
-invoking one.
+Skills under ``.agents/skills/`` (``app-import-words``, ``app-import-words-to``,
+``app-import-verbs``, ``app-import-staging``, ``app-promote-local``,
+``app-translate-words``, ``app-embed-index``) parse free-form input, call the
+matching ``soju`` CLI, and run
+validation where appropriate.
 
 Grammar lessons
 -----------------

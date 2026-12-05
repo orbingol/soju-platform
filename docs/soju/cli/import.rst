@@ -26,7 +26,7 @@ Words
 
 .. code-block:: bash
 
-   # New words (AI workflow) — full records required
+   # New words — full records required
    cat records.json | uv run soju import words --topic common --stdin-json
 
    # Preview
@@ -80,4 +80,4 @@ not supported — the CLI returns an error. Same hangul with a different English
 as a homonym. Update existing verb senses by editing split files or extend ``soju import`` when
 merge is needed.
 
-**AI commands:** ``import-words``, ``import-words-to``, ``import-verbs``, ``import-staging``
+**Skills:** ``app-import-words``, ``app-import-words-to``, ``app-import-verbs``, ``app-import-staging``
