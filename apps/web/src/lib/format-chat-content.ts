@@ -22,50 +22,99 @@ function formatInline(text: string): string {
   return html;
 }
 
+type ListKind = 'ul' | 'ol';
+
+/** A line of ---, ***, or ___ (spaces allowed), with nothing else on it. */
+function isThematicBreak(trimmed: string): boolean {
+  return /^([-*_])(?:\s*\1){2,}$/.test(trimmed);
+}
+
+/** ATX heading (`#` … `######`), including an optional closing hash run. */
+function matchHeading(trimmed: string): { level: number; text: string } | null {
+  const match = trimmed.match(/^(#{1,6})\s+(.+?)(?:\s+#+\s*)?$/);
+  if (!match) return null;
+  const text = match[2].trim();
+  if (!text) return null;
+  return { level: match[1].length, text };
+}
+
 /**
  * Render assistant chat text as safe HTML.
- * Supports bold, italic, simple bullets, horizontal rules, and arrow symbols.
+ * Supports bold, italic, ATX headings, bullets, numbered lists, horizontal rules, and arrow symbols.
  */
 export function formatChatContent(content: string): string {
   if (!content) return '';
 
   const lines = normalizeArrows(content).split('\n');
   const parts: string[] = [];
-  let inList = false;
+  let listKind: ListKind | null = null;
+  let pendingBreaks = 0;
 
   const closeList = () => {
-    if (inList) {
-      parts.push('</ul>');
-      inList = false;
+    if (!listKind) return;
+    parts.push(listKind === 'ul' ? '</ul>' : '</ol>');
+    listKind = null;
+  };
+
+  const flushBreaks = () => {
+    while (pendingBreaks > 0) {
+      parts.push('<div class="chat-bubble__break"></div>');
+      pendingBreaks -= 1;
     }
+  };
+
+  const ensureList = (kind: ListKind) => {
+    if (listKind === kind) {
+      pendingBreaks = 0;
+      return;
+    }
+    closeList();
+    flushBreaks();
+    const tag = kind === 'ul' ? 'ul' : 'ol';
+    parts.push(`<${tag} class="chat-bubble__list">`);
+    listKind = kind;
   };
 
   for (const line of lines) {
     const trimmed = line.trim();
 
-    if (/^---+$/.test(trimmed)) {
+    if (trimmed === '') {
+      if (listKind) pendingBreaks += 1;
+      else parts.push('<div class="chat-bubble__break"></div>');
+      continue;
+    }
+
+    if (isThematicBreak(trimmed)) {
       closeList();
+      flushBreaks();
       parts.push('<hr class="chat-bubble__rule" />');
       continue;
     }
 
-    const bullet = trimmed.match(/^([*-])\s+(.+)$/);
+    const heading = matchHeading(trimmed);
+    if (heading) {
+      closeList();
+      flushBreaks();
+      parts.push(`<p class="chat-bubble__heading" role="heading" aria-level="${heading.level}">${formatInline(heading.text)}</p>`);
+      continue;
+    }
+
+    const ordered = trimmed.match(/^(\d+)[.)]\s+(.+)$/);
+    if (ordered) {
+      ensureList('ol');
+      parts.push(`<li value="${Number(ordered[1])}">${formatInline(ordered[2])}</li>`);
+      continue;
+    }
+
+    const bullet = trimmed.match(/^[-*]\s+(.+)$/);
     if (bullet) {
-      if (!inList) {
-        parts.push('<ul class="chat-bubble__list">');
-        inList = true;
-      }
-      parts.push(`<li>${formatInline(bullet[2])}</li>`);
+      ensureList('ul');
+      parts.push(`<li>${formatInline(bullet[1])}</li>`);
       continue;
     }
 
     closeList();
-
-    if (trimmed === '') {
-      parts.push('<div class="chat-bubble__break"></div>');
-      continue;
-    }
-
+    flushBreaks();
     parts.push(`<p class="chat-bubble__p">${formatInline(line)}</p>`);
   }
 
