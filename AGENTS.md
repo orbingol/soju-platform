@@ -21,7 +21,7 @@ If an `AGENTS.local.md` file exists at the repository root, agents **should also
 - If a request is ambiguous or would require broad refactors, stop and ask rather than guessing.
 - Commit and open pull requests only when the user asks. Open a draft and leave the merge to the user. Never merge a pull request.
 - Always work on a branch. Never work on the default branch. If the checkout is the default branch, ask.
-- Do not install software on the host. `uv` is the one host tool. Node and npm stay in the container.
+- Do not install packages or other software on the user's computer, and do not run host setup (`container system start`, `sudo`, package managers, installers). Ask the user to run those commands, and leave the method to them. `uv` is the host tool for project commands. Node and npm stay in the container.
 - When something fails, report it and suggest how to fix it.
 - Keep the final report brief, and include the important details.
 
@@ -38,7 +38,7 @@ Use **uv** for Python and **poe-the-poet** for repo tasks (`uv run poe <task>`).
 
 - Install deps: `uv sync`
 - If `.venv` is missing or imports fail, ask the user to run that first.
-- If **`uv` is not installed** (command not found), ask the user to install it. Do **not** attempt to install uv yourself. Point users to [uv](https://docs.astral.sh/uv/).
+- If **`uv` is not installed** (command not found), ask the user to install it. Do **not** install it yourself, and do not choose the method. [uv](https://docs.astral.sh/uv/) is one option.
 
 On macOS the container runtime is Apple `container` with [opossum](https://suruseas.github.io/opossum/). On Linux and WSL it is Docker Compose. Native Windows users run `docker compose` directly.
 

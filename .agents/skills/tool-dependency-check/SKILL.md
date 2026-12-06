@@ -51,12 +51,12 @@ A failing `docker compose version` means Docker Compose is absent. Report that o
 
 ## Required
 
-- `git` — `tool-commit-changes` and `tool-create-pull-request`. Install from [git-scm.com/downloads](https://git-scm.com/downloads). On macOS, Xcode Command Line Tools (`xcode-select --install`).
-- `gh` — `tool-create-pull-request` and `tool-bump-versions`. Install from [cli.github.com](https://cli.github.com/). On macOS, `brew install gh`, then `gh auth login`.
-- `uv` — pre-commit, tests, and the import skills (`app-import-words`, `app-import-words-to`, `app-import-verbs`, `app-import-staging`, `app-promote-local`, `app-translate-words`, `app-embed-index`). Install from [docs.astral.sh/uv](https://docs.astral.sh/uv/). Do not install it yourself.
+- `git` — `tool-commit-changes` and `tool-create-pull-request`. Ask the user to install it. [git-scm.com/downloads](https://git-scm.com/downloads) is one option. Do not install it yourself.
+- `gh` — `tool-create-pull-request` and `tool-bump-versions`. Ask the user to install it. [cli.github.com](https://cli.github.com/) is one option. Then they can run `gh auth login`. Do not install it or run `gh auth login` yourself.
+- `uv` — pre-commit, tests, and the import skills (`app-import-words`, `app-import-words-to`, `app-import-verbs`, `app-import-staging`, `app-promote-local`, `app-translate-words`, `app-embed-index`). Ask the user to install it. [docs.astral.sh/uv](https://docs.astral.sh/uv/) is one option. Do not install it yourself.
 - Container runtime — the web app, `uv run poe container-cli`, and image checks in `tool-bump-versions`.
-  - macOS, when `SOJU_COMPOSE_RUNTIME` is unset or `opossum`: `opossum` and `container`. opossum: [suruseas.github.io/opossum](https://suruseas.github.io/opossum/). Apple container: [github.com/apple/container](https://github.com/apple/container). Do not install them yourself.
-  - `SOJU_COMPOSE_RUNTIME=docker`, or Linux, WSL, and Windows when the variable is unset: `docker compose`. Install from [docs.docker.com/get-docker](https://docs.docker.com/get-docker/). Do not install it yourself.
+  - macOS, when `SOJU_COMPOSE_RUNTIME` is unset or `opossum`: `opossum` and `container`. Ask the user to install them. [suruseas.github.io/opossum](https://suruseas.github.io/opossum/) and [github.com/apple/container](https://github.com/apple/container) are options. Do not install them yourself.
+  - `SOJU_COMPOSE_RUNTIME=docker`, or Linux, WSL, and Windows when the variable is unset: `docker compose`. Ask the user to install it. [docs.docker.com/get-docker](https://docs.docker.com/get-docker/) is one option. Do not install it yourself.
   - `SOJU_COMPOSE_RUNTIME=opossum` off macOS: `opossum` (same install link). On macOS, `container` is required together with `opossum`.
 
 If `SOJU_COMPOSE_RUNTIME` is set and that runtime is missing, say so even when the other runtime is present.
