@@ -212,7 +212,7 @@ Options:
   --kind <str>       Target kind: vocabulary (default) or grammar  [default:
                      vocabulary]
   --all-unassigned   Assign every unassigned entry of the chosen kind
-  --id <str>         Vocabulary UUID or grammar pattern id (repeatable)
+  --id <list[str]>   Vocabulary UUID or grammar pattern id (repeatable)
   --ids-file <path>  File of ids (one per line); use - for stdin
   --dry-run
   --force            Allow overwriting an existing level tag
