@@ -10,6 +10,7 @@ import pytest
 pytest.importorskip("pydantic")
 
 from soju.backend.config.loader import (
+    LLM_BASE_URL_ENV,
     deep_merge,
     load_settings,
     resolve_config_path,
@@ -26,7 +27,8 @@ def test_deep_merge_nested() -> None:
     }
 
 
-def test_load_settings_defaults() -> None:
+def test_load_settings_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(LLM_BASE_URL_ENV, raising=False)
     settings = load_settings()
     assert settings.llm.provider == "ollama"
     assert settings.tts.engine in {"edge", "piper"}
@@ -43,6 +45,22 @@ def test_load_settings_explicit_override(tmp_path: Path) -> None:
     assert settings.llm.chat_model == "unit-model"
     assert settings.server.port == 9001
     assert settings.tts.engine == "edge"
+
+
+def test_load_settings_env_overrides_yaml_base_url(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = tmp_path / "backend.yaml"
+    path.write_text('llm:\n  base_url: "http://yaml.example:11434"\n', encoding="utf-8")
+    monkeypatch.setenv(LLM_BASE_URL_ENV, "http://env.example:11434")
+    settings = load_settings(path)
+    assert settings.llm.base_url == "http://env.example:11434"
+
+
+def test_load_settings_yaml_base_url_when_env_unset(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = tmp_path / "backend.yaml"
+    path.write_text('llm:\n  base_url: "http://yaml.example:11434"\n', encoding="utf-8")
+    monkeypatch.delenv(LLM_BASE_URL_ENV, raising=False)
+    settings = load_settings(path)
+    assert settings.llm.base_url == "http://yaml.example:11434"
 
 
 def test_load_settings_missing_explicit_path(tmp_path: Path) -> None:

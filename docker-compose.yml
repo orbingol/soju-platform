@@ -80,6 +80,8 @@ services:
       - ./data:/data:ro
     environment:
       DATA_DIR: /data
+      # opossum substitutes its host gateway; Docker falls back to host.docker.internal (extra_hosts).
+      SOJU_LLM_BASE_URL: "http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434"
     extra_hosts:
       - host.docker.internal:host-gateway
     expose:
