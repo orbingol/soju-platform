@@ -55,8 +55,8 @@ Then reload [http://localhost:8080](http://localhost:8080).
 
 Vendored assets distributed with this repository:
 
-- [Pico CSS](https://picocss.com) (`apps/web/static/vendor/pico.min.css`): MIT
-- [Simple Icons](https://github.com/simple-icons/simple-icons): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Pico CSS 2.1.1 ([MIT](https://github.com/picocss/pico/blob/v2.1.1/LICENSE.md))
+- Simple Icons 16.28.0 ([CC0 1.0](https://github.com/simple-icons/simple-icons/blob/16.28.0/LICENSE.md))
 
 ## Author(s)
 
