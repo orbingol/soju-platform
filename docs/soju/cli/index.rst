@@ -12,9 +12,9 @@ the live Typer apps (``sphinxcontrib-typer``).
    uv run soju --help
    uv run soju <subcommand> --help
 
-**Validate after any data change:** ``uv run poe validate`` or
+**Validate after any data change:** ``uv run poe soju-validate`` or
 ``uv run poe container-cli validate-schemas`` (and ``align`` / ``registry``) in the backend image;
-full suite: ``scripts/container.sh run --rm -T --no-deps backend poe validate``
+full suite: ``scripts/container.sh run --rm -T --no-deps backend poe soju-validate``
 
 - :doc:`soju` (unified entry — all subcommands)
 - :doc:`import`

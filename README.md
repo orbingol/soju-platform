@@ -53,12 +53,13 @@ Requires [uv](https://docs.astral.sh/uv/) and a container runtime. From the repo
 
 ```bash
 uv sync
-uv run poe up        # detached; returns. Vite :14321 + API :14322 + docs :14323 (no nginx)
-uv run poe up-prod   # detached; returns. nginx :8080 only — UI /, API /api, docs /docs
-uv run poe build     # rebuild container images and exit
+uv run poe up          # detached; dev. Vite :14321 + API :14322 + docs :14323 (no nginx)
+uv run poe up --prod   # detached; nginx :8080 only — UI /, API /api, docs /docs
+uv run poe down        # stop dev; add --prod to stop the prod stack
+uv run poe build       # rebuild container images and exit
 ```
 
-`uv run poe up` and `uv run poe up-prod` return after start. Watch logs with `uv run poe logs` (`--follow` streams). Stop with `uv run poe container-down`.
+`uv run poe up` returns after start. Watch logs with `uv run poe logs` (`--follow` streams). Stop with `uv run poe down` or `uv run poe down --prod`.
 
 Browser and model settings are in `docker-compose.config.yml`.
 
@@ -85,7 +86,9 @@ Vendored assets distributed with this repository:
 
 - Onur R. Bingol, Ph.D. ([@orbingol](https://github.com/orbingol))
 
-### Note from the Author
+---
+
+### A Note from the Author
 
 Hi there! 👋
 

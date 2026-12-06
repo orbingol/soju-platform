@@ -17,7 +17,7 @@ The user provides a topic id (for example `family`). Inspect `data/content/topic
 ```bash
 uv run soju promote --topic <topic> --dry-run
 uv run soju promote --topic <topic>
-uv run poe validate
+uv run poe soju-validate
 ```
 
 Each local entry is appended to the registry. When the same hangul and English meaning already exist, the topic ref points at that row and the entry counts as skipped. The topic entry becomes `{ ref: <uuid> }`. Local-only fields are not left on the topic. Examples on the local entry move to `data/content/registry/examples.yaml`.

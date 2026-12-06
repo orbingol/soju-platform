@@ -8,7 +8,7 @@ description: >-
 
 # Embed index
 
-From the repository root. `soju embed-index` writes `data/cache/embeddings/`. Leave that directory unedited. This does not replace `uv run poe validate` after registry or grammar edits.
+From the repository root. `soju embed-index` writes `data/cache/embeddings/`. Leave that directory unedited. This does not replace `uv run poe soju-validate` after registry or grammar edits.
 
 ## When
 
@@ -25,7 +25,7 @@ uv run soju embed-index --dry-run
 uv run soju embed-index
 ```
 
-`uv run poe embed-index` builds the cache and has no dry run. Overrides:
+`uv run poe soju-embed-index` builds the cache and has no dry run. Overrides:
 
 ```bash
 uv run soju embed-index --embed-model nomic-embed-text --base-url http://localhost:11434

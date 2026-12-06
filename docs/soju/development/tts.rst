@@ -2,7 +2,7 @@ Local TTS (speech)
 ==================
 
 ``uv run poe up`` serves the API (including ``POST /v1/audio/speech``) on ``:14322``.
-``poe up-prod`` / ``scripts/container.sh up`` serve speech at ``POST /api/v1/audio/speech`` through nginx
+``poe up --prod`` serves speech at ``POST /api/v1/audio/speech`` through nginx
 (native Windows: ``docker compose up -d``).
 
 **Korean note:** upstream Piper has no official Korean neural voice that works with stock

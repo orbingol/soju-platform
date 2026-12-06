@@ -31,7 +31,7 @@ Stdout works too: `uv run soju translate-words --file words.txt > records.json`.
 - `--level 1A` sets the course level for glosses (default `SOJU_LANGUAGE_LEVEL` or `1A`).
 - `--model` and `--base-url` override Ollama.
 
-`uv run poe translate-words --file words.txt` runs only the translate step and prints JSON.
+`uv run poe soju-translate-words --file words.txt` runs only the translate step and prints JSON.
 
 Do not commit `records.json`. Romanization in that JSON is required for new words on import.
 
@@ -40,7 +40,7 @@ Do not commit `records.json`. Romanization in that JSON is required for new word
 ```bash
 cat records.json | uv run soju import words --topic <topic> --stdin-json --dry-run
 cat records.json | uv run soju import words --topic <topic> --stdin-json
-uv run poe validate
+uv run poe soju-validate
 ```
 
 Pass `--section <id>` when the topic has more than one section. After a large vocabulary change that Practice should retrieve, run `app-embed-index`.

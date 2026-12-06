@@ -119,7 +119,7 @@ Always check that the data is still consistent (same command on every OS):
 
 .. code-block:: bash
 
-   uv run poe validate
+   uv run poe soju-validate
 
 You want this to finish without errors before you rely on the new word in the site.
 
@@ -130,7 +130,7 @@ Start the site (if it is not already running):
 
 .. code-block:: bash
 
-   uv run poe up-prod
+   uv run poe up --prod
 
 (native Windows: ``docker compose up -d``)
 

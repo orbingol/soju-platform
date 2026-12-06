@@ -72,7 +72,7 @@ Write the JSON to a temporary file. Do not commit it. Include only new verbs.
 ```bash
 cat records.json | uv run soju import verbs --stdin-json --dry-run
 cat records.json | uv run soju import verbs --stdin-json
-uv run poe validate
+uv run poe soju-validate
 ```
 
 Add `--level 1A` for a batch level. Fix schema, alignment, or registry errors before finishing.

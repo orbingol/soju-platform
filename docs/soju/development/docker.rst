@@ -24,11 +24,13 @@ One-time macOS setup:
    container system start
    sudo container system dns create opossum
 
-**Ollama.** ``uv run poe up-prod`` starts ``ollama/ollama:latest`` on the Compose
+**Ollama.** ``uv run poe up --prod`` starts ``ollama/ollama:latest`` on the Compose
 network. The backend calls ``http://ollama:11434``. The port is not published on
 the host. ``uv run poe up`` does not start that service. Docker dev uses
 ``host.docker.internal``. opossum dev forwards the container bridge to the
 desktop app on ``127.0.0.1:11434`` and does not open Ollama on the LAN.
+``uv run poe up --setup`` pulls models after start (add ``--prod`` for the
+container volume). Without ``--setup``, ``up`` prints the ``setup-ollama`` command.
 
 Prod vs dev
 -----------
@@ -42,18 +44,18 @@ started. Live-reload Sphinx via ``sphinx-autobuild``. ``up`` is detached and acc
    uv run poe up
 
 Watch logs with ``uv run poe logs --follow``. The follow switch is ``--follow``, not ``-f``.
-Stop the dev stack with ``uv run poe container-down``.
+Stop the dev stack with ``uv run poe down``.
 
 **Prod** — only nginx is published (``:8080``). Backend, Vite, and docs stay on the
-Compose network. ``up-prod`` is detached and accepts ``--build``.
+Compose network. ``up --prod`` is detached and accepts ``--build``.
 
 .. code-block:: bash
 
-   uv run poe up-prod
+   uv run poe up --prod
 
 (native Windows, without uv: ``docker compose up -d``)
 
-Stop prod with ``uv run poe container-down``
+Stop prod with ``uv run poe down --prod``
 (native Windows: ``docker compose down``).
 
 .. list-table::
@@ -91,11 +93,11 @@ Log streaming uses ``logs --follow`` (not ``-f``).
    * - Web unit tests
      - ``scripts/container.sh run --rm -T --no-deps web npm test``
    * - Validate / soju CLI (backend image)
-     - ``uv run poe container-cli …`` · full suite: ``scripts/container.sh run --rm -T --no-deps backend poe validate``
+     - ``uv run poe container-cli …`` · full suite: ``scripts/container.sh run --rm -T --no-deps backend poe soju-validate``
    * - Logs
      - ``uv run poe logs`` · optional service · ``--follow`` to stream
    * - Static web build
-     - ``scripts/docker-build-web.sh`` (see :doc:`static-build`)
+     - ``scripts/container-build-web.sh`` (see :doc:`static-build`)
 
 See :doc:`ai` for Practice/Chat setup and :doc:`tts` for local speech.
 

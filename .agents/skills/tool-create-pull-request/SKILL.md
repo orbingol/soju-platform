@@ -65,7 +65,7 @@ If a new commit was created, read `git log --format='%h %s' origin/HEAD..HEAD` a
 When the branch changes files under `data/`, validation must pass before opening or pushing:
 
 ```bash
-uv run poe validate
+uv run poe soju-validate
 ```
 
 If validation fails, tell the user. Do not fix it. Do not open the pull request or push.
@@ -152,7 +152,7 @@ Describe the whole pull request, not only the newest commits. Leave the title un
 
 ## Create
 
-When no pull request exists for this branch, open the draft only after pre-commit has passed, after `uv run poe validate` has passed when `data/` changed, and after the tests have passed when the user asked for them.
+When no pull request exists for this branch, open the draft only after pre-commit has passed, after `uv run poe soju-validate` has passed when `data/` changed, and after the tests have passed when the user asked for them.
 
 Push the feature branch, then open the draft:
 

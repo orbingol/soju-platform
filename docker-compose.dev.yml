@@ -1,5 +1,5 @@
 # Dev override: publish Vite / FastAPI / docs on the host.
-# nginx, Ollama, and the model pull stay behind the prod-only profile.
+# nginx and Ollama stay behind the prod-only profile.
 # Tunable values live in docker-compose.config.yml. This file overrides the API URL and HMR port.
 #
 #   uv run poe up
@@ -12,9 +12,6 @@ services:
     profiles: ["prod-only"]
 
   ollama:
-    profiles: ["prod-only"]
-
-  ollama-pull:
     profiles: ["prod-only"]
 
   web:

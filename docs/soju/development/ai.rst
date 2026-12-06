@@ -3,31 +3,28 @@ AI practice & chat
 
 Practice and Chat talk to the **Soju backend** (OpenAI-compatible API),
 not directly to Ollama. ``uv run poe up`` publishes Vite ``:14321``, API ``:14322``,
-and docs ``:14323``. Prod (``poe up-prod``) publishes only nginx on ``:8080`` —
+and docs ``:14323``. Prod (``poe up --prod``) publishes only nginx on ``:8080`` —
 UI at ``/``, API at ``/api/``, docs at ``/docs/`` — see :doc:`docker`.
 Set ``PUBLIC_AI_ENABLED=true`` (default in Compose).
 
 **Dev** uses the desktop app. ``uv run poe up`` does not start an Ollama container.
-Pull models on the host (same names as ``ollama-pull``):
-
-.. code-block:: bash
-
-   uv run poe up
-   uv run poe setup-ollama
-
-Docker reaches the desktop app at ``host.docker.internal``. On macOS, opossum
-forwards the container bridge to ``127.0.0.1:11434``.
+Docker reaches that app at ``host.docker.internal``. On macOS, opossum forwards
+the container bridge to ``127.0.0.1:11434``.
 
 **Prod** runs Ollama in the stack. The backend calls ``http://ollama:11434``.
-Models live in the ``ollama_data`` volume, and ``ollama-pull`` fills the names
-in ``docker-compose.config.yml``.
+Models live in the ``ollama_data`` volume.
+
+Pull the chat and embed models named in ``docker-compose.config.yml`` after the
+stack is up. ``uv run poe up --setup`` does that pull. Without ``--setup``, ``up``
+prints a reminder.
 
 .. code-block:: bash
 
-   uv run poe up-prod
+   uv run poe setup-ollama
+   uv run poe setup-ollama --prod
 
 The **browser** calls ``PUBLIC_AI_BASE_URL``
-(default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up-prod``).
+(default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up --prod``).
 
 Browser env (Compose)
 ---------------------
@@ -98,7 +95,7 @@ registry/grammar changes):
 
 .. code-block:: bash
 
-   uv run poe embed-index
+   uv run poe soju-embed-index
 
 This writes ``data/cache/embeddings/`` (gitignored). See :doc:`/cli/embed-index`.
 Python uses ``OLLAMA_HOST`` + ``SOJU_EMBED_MODEL`` (default ``nomic-embed-text``).
@@ -118,7 +115,7 @@ Flow on **Generate session**:
 
 ``/api/practice/retrieve`` is **dev-only** (same gate as ``/api/staging``): it runs under
 ``vite dev`` / ``uv run poe up``, not in the static production build. Missing or
-corrupt cache returns ``503`` with a hint to run ``poe embed-index``.
+corrupt cache returns ``503`` with a hint to run ``poe soju-embed-index``.
 
 **UI controls**
 

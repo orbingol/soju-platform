@@ -8,7 +8,7 @@ API/class reference. Building is a thin wrapper around ``docs/Makefile``, which 
 With Compose (``poe up``), Sphinx HTML is at **http://localhost:14323/** (live-reload).
 Build output is a Compose volume at ``/app/docs-build`` (not ``docs/_build`` on the
 host), so host ``poe docs`` / ``make clean`` stay writable and doctrees stay separate
-from a host Python build. With ``poe up-prod``, docs are at
+from a host Python build. With ``poe up --prod``, docs are at
 **http://localhost:8080/docs/** behind nginx (baked HTML). Rebuild images after
 dependency changes (``uv run poe build``).
 

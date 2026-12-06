@@ -24,6 +24,6 @@ present on disk.
 .. code-block:: bash
 
    uv run soju validate-schemas
-   uv run poe validate-schemas
+   uv run poe soju-validate-schemas
 
-Included in ``uv run poe validate``.
+Included in ``uv run poe soju-validate``.

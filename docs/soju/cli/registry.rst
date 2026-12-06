@@ -29,4 +29,4 @@ and course ``level`` ids on vocabulary and grammar patterns.
 .. code-block:: bash
 
    uv run soju registry
-   uv run poe validate-registry
+   uv run poe soju-validate-registry

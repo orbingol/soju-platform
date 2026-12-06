@@ -1,5 +1,5 @@
 # Default Compose file = prod: only nginx is published (:8080).
-#   uv run poe up-prod
+#   uv run poe up --prod
 # Dev (direct host ports, no nginx):
 #   uv run poe up
 #
@@ -117,41 +117,6 @@ services:
     networks:
       - soju
     restart: unless-stopped
-
-  # Pulls the chat and embed models into the ollama volume. Model names are in
-  # docker-compose.config.yml. Dev puts this service behind a profile so it does not run.
-  ollama-pull:
-    image: ollama/ollama:latest
-    depends_on:
-      ollama:
-        condition: service_started
-    environment:
-      OLLAMA_HOST: http://ollama:11434
-    volumes:
-      - ollama_data:/root/.ollama
-    networks:
-      - soju
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        pull_with_retry() {
-          model="$$1"
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            if ollama show "$$model" >/dev/null 2>&1; then
-              echo "Model $$model already present"
-              return 0
-            fi
-            ollama pull "$$model" && return 0
-            sleep 3
-          done
-          echo "Failed to pull $$model" >&2
-          return 1
-        }
-        status=0
-        pull_with_retry "$$OLLAMA_MODEL" || status=1
-        pull_with_retry "$$OLLAMA_EMBED_MODEL" || status=1
-        exit "$$status"
-    restart: "no"
 
 volumes:
   web_node_modules:

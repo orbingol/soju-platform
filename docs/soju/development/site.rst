@@ -8,9 +8,9 @@ Run the site
    uv run poe up
 
 ``uv run poe up`` starts detached and returns. Watch logs with ``uv run poe logs --follow``.
-Stop with ``uv run poe container-down``.
+Stop with ``uv run poe down``.
 
-Open http://localhost:14321 (dev / ``poe up``) or http://localhost:8080 (prod / ``poe up-prod``).
+Open http://localhost:14321 (dev / ``poe up``) or http://localhost:8080 (prod / ``poe up --prod``).
 See :doc:`docker`.
 
 - **Education** — Word types, Grammar, Topics, Flashcards, Practice, Chat (AI features when enabled)
@@ -30,7 +30,7 @@ See :doc:`docker`.
    uv run poe test
    uv run poe test-system
    uv run poe test-all
-   uv run poe coverage
+   uv run poe test-coverage
 
 ``poe test`` runs unit and offline system tests (skips ``@pytest.mark.llm``).
 ``poe test-all`` also runs LLM tests (needs a reachable Ollama).

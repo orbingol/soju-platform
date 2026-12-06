@@ -14,7 +14,7 @@ Sphinx are ready right after). Run anything with ``uv run``, no activation neede
 
 .. code-block:: bash
 
-   uv run poe validate
+   uv run poe soju-validate
    uv run soju import --help
 
 Re-run ``uv sync`` after pulling changes that touch ``pyproject.toml`` or ``uv.lock``.
