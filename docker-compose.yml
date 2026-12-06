@@ -1,7 +1,9 @@
 # Default Compose file = prod: only nginx is published (:8080).
-#   uv run poe up-prod   ·   docker compose up
+#   uv run poe up-prod
 # Dev (direct host ports, no nginx):
-#   uv run poe up   ·   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+#   uv run poe up
+#
+# Tunable browser and model values live in docker-compose.config.yml (included below).
 #
 # Prod (host):  http://localhost:8080/       UI
 #               http://localhost:8080/api/   FastAPI
@@ -15,21 +17,8 @@
 # Ollama model cache on the host (default: ~/.ollama). Override with OLLAMA_DATA_DIR.
 x-ollama-volume: &ollama-volume "${OLLAMA_DATA_DIR:-${HOME}/.ollama}:/root/.ollama"
 
-# Chat / embed models for ollama-pull (backend YAML is source of truth for the API).
-x-soju-ai-chat-model: &soju-ai-chat-model gemma4:e4b
-x-soju-ai-embed-model: &soju-ai-embed-model nomic-embed-text
-
-# Speech: local = Soju backend TTS; browser = Web Speech API.
-x-soju-tts-engine: &soju-tts-engine local
-# Same-origin API via nginx (browser never talks to internal ports).
-x-soju-api-base-url: &soju-api-base-url /api
-
-# Minimal browser-visible env (models / tutor prompt come from GET /v1/soju/config/client).
-x-soju-web-environment: &soju-web-environment
-  DATA_DIR: /data
-  PUBLIC_TTS_ENGINE: *soju-tts-engine
-  PUBLIC_AI_ENABLED: "true"
-  PUBLIC_AI_BASE_URL: *soju-api-base-url
+include:
+  - docker-compose.config.yml
 
 name: soju
 
@@ -52,8 +41,8 @@ services:
       - ./apps/web:/app:rw
       - web_node_modules:/app/node_modules
     environment:
-      <<: *soju-web-environment
       # HMR websocket through published nginx :8080 (overridden in docker-compose.dev.yml).
+      # DATA_DIR and PUBLIC_* come from docker-compose.config.yml.
       VITE_HMR_CLIENT_PORT: "8080"
     extra_hosts:
       - host.docker.internal:host-gateway
@@ -140,8 +129,7 @@ services:
         condition: service_started
     environment:
       OLLAMA_HOST: http://ollama:11434
-      OLLAMA_MODEL: *soju-ai-chat-model
-      OLLAMA_EMBED_MODEL: *soju-ai-embed-model
+      # OLLAMA_MODEL and OLLAMA_EMBED_MODEL come from docker-compose.config.yml.
     volumes:
       - *ollama-volume
     networks:

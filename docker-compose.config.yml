@@ -1,0 +1,22 @@
+# Tunable Compose settings. Edit the values in this file.
+# docker-compose.yml includes it. docker-compose.dev.yml overrides the dev API URL
+# and the HMR port. YAML anchors do not cross Compose files, so these are service
+# fields rather than anchors.
+#
+# `uv run poe setup-ollama` pulls the same model names on the host.
+
+services:
+  web:
+    environment:
+      DATA_DIR: /data
+      # local = Soju backend TTS; browser = Web Speech API.
+      PUBLIC_TTS_ENGINE: local
+      PUBLIC_AI_ENABLED: "true"
+      # Prod browser calls same-origin /api. Dev overrides this in docker-compose.dev.yml.
+      PUBLIC_AI_BASE_URL: /api
+
+  ollama-pull:
+    environment:
+      # Backend YAML is the source of truth for the API. These are the pull targets.
+      OLLAMA_MODEL: gemma4:e4b
+      OLLAMA_EMBED_MODEL: nomic-embed-text
