@@ -3,36 +3,28 @@ AI practice & chat
 
 Practice and Chat talk to the **Soju backend** (OpenAI-compatible API),
 not directly to Ollama. ``uv run poe up`` publishes Vite ``:14321``, API ``:14322``,
-and docs ``:14323``. Prod (``poe up-prod``) publishes only nginx on ``:8080`` —
+and docs ``:14323``. Prod (``poe up --prod``) publishes only nginx on ``:8080`` —
 UI at ``/``, API at ``/api/``, docs at ``/docs/`` — see :doc:`docker`.
 Set ``PUBLIC_AI_ENABLED=true`` (default in Compose).
 
-**Host Ollama (desktop app)** — usual setup:
+**Dev** uses the desktop app. ``uv run poe up`` does not start an Ollama container.
+Docker reaches that app at ``host.docker.internal``. On macOS, opossum forwards
+the container bridge to ``127.0.0.1:11434``.
 
-.. code-block:: bash
+**Prod** runs Ollama in the stack. The backend calls ``http://ollama:11434``.
+Models live in the ``ollama_data`` volume.
 
-   uv run poe up
-   # or: uv run poe up-prod
-
-Pull models on the host (defaults match backend YAML / ``ollama-pull``):
+Pull the chat and embed models named in ``docker-compose.config.yml`` after the
+stack is up. ``uv run poe up --setup`` does that pull. Without ``--setup``, ``up``
+prints a reminder.
 
 .. code-block:: bash
 
    uv run poe setup-ollama
-   # or: ollama pull gemma4:e4b && ollama pull nomic-embed-text
+   uv run poe setup-ollama --prod
 
-The backend reaches host Ollama at ``http://host.docker.internal:11434``
-(see ``docker/soju/backend.yaml``). The **browser** calls ``PUBLIC_AI_BASE_URL``
-(default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up-prod``).
-
-**Ollama in Docker Compose:**
-
-.. code-block:: bash
-
-   docker compose --profile ollama up ollama ollama-pull web
-
-The ``ollama`` services mount your host Ollama cache (default ``~/.ollama``).
-Override with ``OLLAMA_DATA_DIR`` if needed.
+The **browser** calls ``PUBLIC_AI_BASE_URL``
+(default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up --prod``).
 
 Browser env (Compose)
 ---------------------
@@ -103,7 +95,7 @@ registry/grammar changes):
 
 .. code-block:: bash
 
-   uv run poe embed-index
+   uv run poe soju-embed-index
 
 This writes ``data/cache/embeddings/`` (gitignored). See :doc:`/cli/embed-index`.
 Python uses ``OLLAMA_HOST`` + ``SOJU_EMBED_MODEL`` (default ``nomic-embed-text``).
@@ -122,8 +114,8 @@ Flow on **Generate session**:
 4. Browser calls chat completions through the Soju API with that RAG payload.
 
 ``/api/practice/retrieve`` is **dev-only** (same gate as ``/api/staging``): it runs under
-``vite dev`` / ``docker compose up``, not in the static production build. Missing or
-corrupt cache returns ``503`` with a hint to run ``poe embed-index``.
+``vite dev`` / ``uv run poe up``, not in the static production build. Missing or
+corrupt cache returns ``503`` with a hint to run ``poe soju-embed-index``.
 
 **UI controls**
 

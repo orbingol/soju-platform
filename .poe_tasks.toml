@@ -1,89 +1,162 @@
 # Poe tasks for soju-platform.
 # See https://poethepoet.natn.io for more information.
 
-[tool.poe.tasks.validate-schemas]
+[tool.poe.tasks.soju-validate-schemas]
 help = "JSON Schema check over data files."
 cmd = "soju validate-schemas"
 
-[tool.poe.tasks.validate-align]
+[tool.poe.tasks.soju-validate-align]
 help = "Check verb forms ↔ registry alignment."
 cmd = "soju align"
 
-[tool.poe.tasks.validate-registry]
+[tool.poe.tasks.soju-validate-registry]
 help = "Check UUID / refs / sense uniqueness and unknown vocabulary or grammar level ids."
 cmd = "soju registry"
 
-[tool.poe.tasks.validate]
+[tool.poe.tasks.soju-validate]
 help = "Run JSON Schema checks, alignment, and registry validation."
 sequence = [
-  "validate-schemas",
-  "validate-align",
-  "validate-registry",
+  "soju-validate-schemas",
+  "soju-validate-align",
+  "soju-validate-registry",
 ]
 
-[tool.poe.tasks.import-words]
+[tool.poe.tasks.soju-import-words]
 help = "Import words from a text file into a topic (existing words: merge examples only)."
 cmd = "soju import words --topic ${topic} --file ${file}"
 args = [{ name = "topic", default = "family" }, { name = "file", options = ["-f", "--file"], required = true }]
 
-[tool.poe.tasks.translate-words]
+[tool.poe.tasks.soju-translate-words]
 help = "Translate a plain-text word list to JSON via Ollama (pipe to soju import)."
 cmd = "soju translate-words --file ${file}"
 args = [{ name = "file", options = ["-f", "--file"], required = true }]
 
-[tool.poe.tasks.import-verbs]
+[tool.poe.tasks.soju-import-verbs]
 help = "Import verbs from JSON on stdin (AI-assisted workflow)."
 cmd = "soju import verbs --stdin-json"
 
-[tool.poe.tasks.embed-index]
+[tool.poe.tasks.soju-embed-index]
 help = "Build the Ollama embedding cache for Practice retrieval (data/cache/embeddings/)."
 cmd = "soju embed-index"
 
-[tool.poe.tasks.setup-ollama]
-help = "Pull default Ollama chat + embed models (gemma4:e4b, nomic-embed-text)."
-sequence = [
-  { cmd = "ollama pull gemma4:e4b" },
-  { cmd = "ollama pull nomic-embed-text" },
+[tool.poe.tasks.up]
+help = "Start Soju (detached). Dev by default; --prod starts nginx on :8080. --setup pulls models after start."
+shell = """
+mode=${prod:+prod}${dev:+dev}
+case "$mode" in
+  proddev)
+    printf '%s\n' 'Pass only one of --dev or --prod.' >&2
+    exit 1
+    ;;
+  prod)
+    export COMPOSE_FILE=docker-compose.yml
+    ;;
+  *)
+    export COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml
+    ;;
+esac
+bash scripts/container.sh up ${build:+--build}
+status=$?
+if [ "$status" -eq 0 ]; then
+  if [ -n "${setup:-}" ]; then
+    if [ "$mode" = prod ]; then
+      python scripts/ollama-setup.py --prod
+    else
+      python scripts/ollama-setup.py
+    fi
+    status=$?
+  elif [ "$mode" = prod ]; then
+    printf '%s\n' 'Pull models with: uv run poe setup-ollama --prod'
+  else
+    printf '%s\n' 'Pull models with: uv run poe setup-ollama'
+  fi
+fi
+exit "$status"
+"""
+args = [
+  { name = "dev", options = ["--dev"], type = "boolean", default = false, help = "Start the dev stack (default)." },
+  { name = "prod", options = ["--prod"], type = "boolean", default = false, help = "Start the prod stack (nginx :8080)." },
+  { name = "build", options = ["--build"], type = "boolean", default = false, help = "Rebuild images before starting." },
+  { name = "setup", options = ["--setup"], type = "boolean", default = false, help = "Pull Ollama models after the stack is up." },
 ]
 
-[tool.poe.tasks.container-up-dev]
-help = "Start Soju in dev mode: Vite :14321, API :14322, docs :14323 (no nginx)."
-cmd = "docker compose -f docker-compose.yml -f docker-compose.dev.yml up ${detach:+--detach}"
-args = [{ name = "detach", options = ["-d", "--detach"], type = "boolean", default = false, help = "Run containers in the background." }]
-
-[tool.poe.tasks.up]
-help = "Alias for container-up-dev."
-ref = "container-up-dev"
-
-[tool.poe.tasks.container-up-prod]
-help = "Start Soju in prod mode: nginx :8080 only (UI /, API /api, docs /docs)."
-cmd = "docker compose up ${detach:+--detach}"
-args = [{ name = "detach", options = ["-d", "--detach"], type = "boolean", default = false, help = "Run containers in the background." }]
-
-[tool.poe.tasks.up-prod]
-help = "Alias for container-up-prod."
-ref = "container-up-prod"
-
-[tool.poe.tasks.container-down]
-help = "Stop and remove Soju Compose containers (after container-up-dev or container-up-prod)."
-cmd = "docker compose -f docker-compose.yml -f docker-compose.dev.yml down ${volumes:+--volumes}"
-args = [{ name = "volumes", options = ["-v", "--volumes"], type = "boolean", default = false, help = "Also remove named volumes (e.g. docs_build, node_modules)." }]
-
-[tool.poe.tasks.container-build]
-help = "Rebuild all Compose images (web, backend, docs, nginx) and exit."
-cmd = "docker compose -f docker-compose.yml -f docker-compose.dev.yml build"
+[tool.poe.tasks.down]
+help = "Stop Soju. Dev by default; --prod stops the prod stack."
+shell = """
+mode=${prod:+prod}${dev:+dev}
+case "$mode" in
+  proddev)
+    printf '%s\n' 'Pass only one of --dev or --prod.' >&2
+    exit 1
+    ;;
+  prod)
+    export COMPOSE_FILE=docker-compose.yml
+    ;;
+  *)
+    export COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml
+    ;;
+esac
+exec bash scripts/container.sh down ${volumes:+--volumes}
+"""
+args = [
+  { name = "dev", options = ["--dev"], type = "boolean", default = false, help = "Stop the dev stack (default)." },
+  { name = "prod", options = ["--prod"], type = "boolean", default = false, help = "Stop the prod stack." },
+  { name = "volumes", options = ["-v", "--volumes"], type = "boolean", default = false, help = "Also remove named volumes." },
+]
 
 [tool.poe.tasks.build]
 help = "Alias for container-build."
 ref = "container-build"
 
-[tool.poe.tasks.container-cli]
-help = "Run soju CLI in the backend image (pass any soju args; e.g. poe container-cli validate-schemas)."
-cmd = "docker compose run --rm --no-deps backend soju"
+[tool.poe.tasks.logs]
+help = "Alias for container-logs."
+ref = "container-logs"
 
-[tool.poe.tasks.soju]
+[tool.poe.tasks.cli]
 help = "Alias for container-cli."
 ref = "container-cli"
+
+[tool.poe.tasks.container-up-dev]
+help = "Start Soju in dev mode (detached): Vite :14321, API :14322, docs :14323 (no nginx)."
+cmd = "bash scripts/container.sh up ${build:+--build}"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
+args = [{ name = "build", options = ["--build"], type = "boolean", default = false, help = "Rebuild images before starting." }]
+
+[tool.poe.tasks.container-down-dev]
+help = "Stop the dev stack (Vite, API, and docs)."
+cmd = "bash scripts/container.sh down ${volumes:+--volumes}"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
+args = [{ name = "volumes", options = ["-v", "--volumes"], type = "boolean", default = false, help = "Also remove named volumes (e.g. docs_build, node_modules)." }]
+
+[tool.poe.tasks.container-up-prod]
+help = "Start Soju in prod mode (detached): nginx :8080 only (UI /, API /api, docs /docs)."
+cmd = "bash scripts/container.sh up ${build:+--build}"
+env = { COMPOSE_FILE = "docker-compose.yml" }
+args = [{ name = "build", options = ["--build"], type = "boolean", default = false, help = "Rebuild images before starting." }]
+
+[tool.poe.tasks.container-down-prod]
+help = "Stop the prod stack (nginx, API, docs, and Ollama)."
+cmd = "bash scripts/container.sh down ${volumes:+--volumes}"
+env = { COMPOSE_FILE = "docker-compose.yml" }
+args = [{ name = "volumes", options = ["-v", "--volumes"], type = "boolean", default = false, help = "Also remove named volumes (e.g. ollama_data)." }]
+
+[tool.poe.tasks.container-build]
+help = "Rebuild all Compose images (web, backend, docs, nginx) and exit."
+cmd = "bash scripts/container.sh build"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
+
+[tool.poe.tasks.container-logs]
+help = "Show service logs (all, or one service); --follow to stream."
+cmd = "bash scripts/container.sh logs ${follow:+--follow} ${service}"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
+args = [
+  { name = "service", positional = true, default = "", help = "Service name (web, backend, docs, nginx)." },
+  { name = "follow", options = ["--follow"], type = "boolean", default = false, help = "Stream new log lines." },
+]
+
+[tool.poe.tasks.container-cli]
+help = "Run the soju CLI in the backend image (pass any soju args; e.g. poe cli validate-schemas)."
+cmd = "bash scripts/container.sh run --rm --no-deps backend soju"
 
 [tool.poe.tasks.pre-commit]
 help = "Run pre-commit hooks on all files."
@@ -113,7 +186,7 @@ cmd = "pytest -m llm --llm"
 help = "Run unit, offline system, and LLM tests (needs Ollama for @pytest.mark.llm)."
 cmd = "pytest --llm"
 
-[tool.poe.tasks.coverage]
+[tool.poe.tasks.test-coverage]
 help = "Run unit + offline system tests with line coverage for soju."
 cmd = "pytest -m \"not llm\" --cov=soju --cov-report=term-missing"
 
@@ -127,3 +200,10 @@ help = "Build and serve Sphinx docs with live reload on the host (default :14323
 cmd = "make clean html serve PORT=${port}"
 cwd = "docs"
 args = [{ name = "port", default = "14323", options = ["--port"] }]
+
+[tool.poe.tasks.setup-ollama]
+help = "Pull the chat and embed models named in docker-compose.config.yml. Host by default; --prod pulls into the running prod Ollama container."
+cmd = "python scripts/ollama-setup.py ${prod:+--prod}"
+args = [
+  { name = "prod", options = ["--prod"], type = "boolean", default = false, help = "Pull into the running prod Ollama container." },
+]

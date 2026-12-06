@@ -22,13 +22,13 @@ Document any aliases or shell helpers you rely on so agents reproduce your workf
 
 * `uvp` → `uv run` (alias)
 * `uvpo` → `uv run poe` (poe-the-poet alias)
-* … *(soju-specific: e.g. `docker compose --profile ollama up ollama ollama-pull web` to start web + local AI)*
+* … *(soju-specific: e.g. `COMPOSE_PROFILES=ollama scripts/container.sh up ollama ollama-pull web` to start web + local AI)*
 
 ## Environment quirks
 
 Note non-default paths, credentials handling, OS-specific quirks, etc.
 
-* … *(soju-specific: Ollama on host vs Docker; `PUBLIC_AI_*` overrides in `docker-compose.yml`; Linux may need `extra_hosts` for `host.docker.internal`)*
+* … *(soju-specific: prod runs Ollama in the stack; dev uses the host app; `PUBLIC_AI_*` in `docker-compose.config.yml`; opossum dev forwards the container bridge to `127.0.0.1:11434`)*
 
 ## In-flight context
 
@@ -51,4 +51,4 @@ Personal task list. Agents may consult this to align on priorities, but should s
 Free-form notes that do not fit elsewhere.
 
 *
-* *(soju-specific: prefer host `uv run poe validate` vs `uv run poe container-cli …` / `docker compose run --rm --no-deps backend poe validate`; default Ollama model in compose; browser used for Korean TTS testing)*
+* *(soju-specific: prefer host `uv run poe validate` vs `uv run poe container-cli …` / `scripts/container.sh run --rm -T --no-deps backend poe validate`; default Ollama model in compose; browser used for Korean TTS testing)*

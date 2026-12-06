@@ -23,7 +23,7 @@ English gloss, optional examples). Pipe stdout into ``soju import``, or write wi
 .. code-block:: bash
 
    uv run soju translate-words --file words.txt | uv run soju import words --topic common --stdin-json
-   uv run poe translate-words --file words.txt
+   uv run poe soju-translate-words --file words.txt
    uv run soju translate-words --file words.txt --dry-run
    uv run soju translate-words --file words.txt --skip-existing -o records.json
 

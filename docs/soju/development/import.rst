@@ -10,9 +10,9 @@ directly; see :doc:`data-layout` for what lives where.
 
    cat records.json | uv run soju import words --topic common --stdin-json
    cat verbs.json   | uv run soju import verbs --stdin-json
-   uv run poe validate
+   uv run poe soju-validate
 
-Always finish with ``uv run poe validate`` (or ``uv run poe container-cli …`` / backend image) after an
+Always finish with ``uv run poe soju-validate`` (or ``uv run poe container-cli …`` / backend image) after an
 import — see :doc:`validate`.
 
 Course levels on import

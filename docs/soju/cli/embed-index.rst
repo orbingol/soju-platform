@@ -24,7 +24,7 @@ grammar pattern from the grammar manifest.
 .. code-block:: bash
 
    uv run soju embed-index --dry-run
-   uv run poe embed-index
+   uv run poe soju-embed-index
    uv run soju embed-index --embed-model nomic-embed-text --batch-size 32
 
 Requires a reachable Ollama server with the embedding model pulled (default

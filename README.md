@@ -18,18 +18,22 @@ An **experimental** Korean language learning platform: vocabulary, grammar, and 
 
 ## For Regular Users
 
-You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed.
+macOS: Apple container + opossum; Linux/WSL/Windows: Docker.
 
 1. Open a terminal in this project folder.
 2. Start Soju:
 
    ```bash
-   docker compose up
+   scripts/container.sh up
    ```
+
+   (native Windows: `docker compose up -d`)
+
+   The command starts the site in the background and returns.
 
 3. In your browser, open [http://localhost:8080](http://localhost:8080).
 
-To stop, press `Ctrl+C` in the terminal (or quit Docker Desktop).
+To stop, run `scripts/container.sh down` (native Windows: `docker compose down`).
 
 Browsing words, grammar, and flashcards works out of the box. Practice and Chat need a local AI model (optional):
 
@@ -41,18 +45,23 @@ Browsing words, grammar, and flashcards works out of the box. Practice and Chat 
    ollama pull nomic-embed-text
    ```
 
-3. Start Soju with `docker compose up`. With Ollama running on the host, Practice and Chat work in the browser at [http://localhost:8080](http://localhost:8080).
+3. Start Soju with `scripts/container.sh up`. With Ollama running on the host, Practice and Chat work in the browser at [http://localhost:8080](http://localhost:8080).
 
 ## For Power Users and Developers
 
-Requires [uv](https://docs.astral.sh/uv/) and Docker. From the repo root:
+Requires [uv](https://docs.astral.sh/uv/) and a container runtime. From the repo root:
 
 ```bash
 uv sync
-uv run poe up        # Vite :14321 + API :14322 + docs :14323 (no nginx)
-uv run poe up-prod   # nginx :8080 only — UI /, API /api, docs /docs
-uv run poe build     # rebuild container images and exit
+uv run poe up          # detached; dev. Vite :14321 + API :14322 + docs :14323 (no nginx)
+uv run poe up --prod   # detached; nginx :8080 only — UI /, API /api, docs /docs
+uv run poe down        # stop dev; add --prod to stop the prod stack
+uv run poe build       # rebuild container images and exit
 ```
+
+`uv run poe up` returns after start. Watch logs with `uv run poe logs` (`--follow` streams). Stop with `uv run poe down` or `uv run poe down --prod`.
+
+Browser and model settings are in `docker-compose.config.yml`.
 
 Validation, tests, docs, and the rest of the tooling live in the Sphinx guide
 (dev: [http://localhost:14323/](http://localhost:14323/); prod: [http://localhost:8080/docs/](http://localhost:8080/docs/)):
@@ -71,13 +80,15 @@ uv run poe docs-serve
 Vendored assets distributed with this repository:
 
 - [Pico CSS](https://picocss.com) (`apps/web/static/vendor/pico.min.css`): MIT
-- [Simple Icons](https://github.com/simple-icons/simple-icons) (GitHub glyph in the site footer): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Simple Icons](https://github.com/simple-icons/simple-icons): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## Author(s)
 
 - Onur R. Bingol, Ph.D. ([@orbingol](https://github.com/orbingol))
 
-### Note from the Author
+---
+
+### A Note from the Author
 
 Hi there! 👋
 

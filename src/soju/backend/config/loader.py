@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 from importlib.resources import as_file, files
 from pathlib import Path
 from typing import Any
@@ -14,6 +15,8 @@ from soju.prompts.loader import load_prompts
 
 DEFAULT_CONFIG_RESOURCE = "default_config.yaml"
 CONFIG_FILES_PACKAGE = "soju.backend.config.files"
+# Not OLLAMA_HOST: that name is also Ollama's own bind variable (0.0.0.0).
+LLM_BASE_URL_ENV = "SOJU_LLM_BASE_URL"
 
 
 def user_config_path() -> Path:
@@ -69,6 +72,13 @@ def resolve_config_path(path: Path | str | None = None) -> Path | None:
 def load_settings(path: Path | str | None = None) -> BackendSettings:
     """Load :class:`BackendSettings` from packaged defaults merged with an optional override.
 
+    Precedence (later steps win):
+    1. Packaged defaults, with shipped prompts merged in.
+    2. YAML override from ``path`` (``--config``), or ``~/.config/soju/backend.yaml`` when present.
+    3. ``SOJU_LLM_BASE_URL`` (``LLM_BASE_URL_ENV``), when set and non-blank, overrides
+       ``llm.base_url`` only. The name is not ``OLLAMA_HOST``: that variable is also
+       Ollama's bind address (``0.0.0.0``).
+
     Args:
         path: Explicit YAML override (``--config``). When omitted, uses
             ``~/.config/soju/backend.yaml`` if present; otherwise packaged defaults only.
@@ -90,4 +100,7 @@ def load_settings(path: Path | str | None = None) -> BackendSettings:
         if not override_path.is_file():
             raise FileNotFoundError(f"Backend config not found: {override_path}")
         data = deep_merge(data, _read_yaml_mapping(override_path))
+    llm_base_url = os.environ.get(LLM_BASE_URL_ENV, "").strip()
+    if llm_base_url:
+        data = deep_merge(data, {"llm": {"base_url": llm_base_url}})
     return BackendSettings.model_validate(data)

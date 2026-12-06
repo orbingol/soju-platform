@@ -12,7 +12,8 @@ covers, among other things:
 - Where app code, CLI code, and services live (``apps/web/``, ``src/soju/cli/``,
   ``src/soju/services/``).
 - The default workflow: sync the environment, make focused changes, validate after any
-  ``data/`` change, run web tests in Docker when touching ``apps/web/src/lib/``.
+  ``data/`` change, run web tests in a container (``scripts/container.sh``) when
+  touching ``apps/web/src/lib/``.
 - Skills in ``.agents/skills/`` for vocabulary imports and for commits, pull requests,
   version bumps, and host checks.
 

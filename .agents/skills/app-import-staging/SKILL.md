@@ -31,7 +31,7 @@ Read the file and confirm `staging: true` and the entries. Pass `--section <id>`
 ```bash
 uv run soju import words --from-staging data/staging/vocabulary-candidates.yaml --topic <topic> --dry-run
 uv run soju import words --from-staging data/staging/vocabulary-candidates.yaml --topic <topic>
-uv run poe validate
+uv run poe soju-validate
 ```
 
 Staging entries keep their UUIDs in `data/content/registry/vocabulary.yaml` and the topic references them. Missing romanization is filled from the hangul (Revised Romanization). A duplicate hangul and English meaning merges examples or adds a topic ref.

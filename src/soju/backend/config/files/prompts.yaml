@@ -116,7 +116,7 @@ prompts:
       You compress a Korean tutoring chat into a short memory note for the teacher AI. Preserve: topics the student asked about, grammar forms, Korean+English examples, student goals/focus, open questions. Omit: greetings, encouragement fluff, repeated explanations. Max ~12 short bullet lines. Plain text only (use "-" bullets). No markdown headings.
 
   practice:
-    candidates_optional: '"vocabulary_candidates" is optional: at most 3 new words related to the theme (hangul + english only; no romanization); omit the field entirely if none fit.'
+    candidates_optional: '"vocabulary_candidates" is optional: at most 3 new words related to the theme. Each item must be {"hangul":"...","english":"..."} with both strings non-empty. Do not include romanization. Omit any word you cannot gloss in English, and omit the field entirely if none fit.'
     topic_blocked: "That topic is not appropriate for this education app. Please try a different, everyday theme (school, food, travel, hobbies, family)."
     user_generate: "Generate today's practice session JSON."
     user_regenerate: "Generate a different practice session JSON. Do not reuse the previous story."

@@ -227,25 +227,59 @@ function parseStory(value: unknown, path: string): PracticeStory {
   };
 }
 
-function parseVocabularyCandidate(value: unknown, path: string): PracticeVocabularyCandidate {
-  if (!isRecord(value)) {
-    throw new Error(`Invalid practice JSON: ${path} must be an object`);
+const GLOSS_KEYS = ['english', 'en', 'meaning', 'translation', 'gloss', 'definition', 'text'] as const;
+
+/** Models sometimes nest a gloss, or emit a list of short glosses. */
+function coerceGloss(value: unknown, depth = 0): string | undefined {
+  if (depth > 2) return undefined;
+  if (typeof value === 'string') {
+    const text = value.trim();
+    return text || undefined;
   }
+  if (Array.isArray(value)) {
+    const parts = value.map((item) => coerceGloss(item, depth + 1)).filter((item): item is string => Boolean(item));
+    return parts.length > 0 ? parts.join('; ') : undefined;
+  }
+  if (isRecord(value)) {
+    for (const key of GLOSS_KEYS) {
+      const found = coerceGloss(value[key], depth + 1);
+      if (found) return found;
+    }
+  }
+  return undefined;
+}
+
+function candidateGloss(value: Record<string, unknown>): string | undefined {
+  for (const key of ['english', 'en', 'meaning', 'translation', 'gloss', 'definition'] as const) {
+    const found = coerceGloss(value[key]);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/**
+ * Optional vocabulary extras often include one item with a blank gloss.
+ * Drop that item instead of rejecting the session it was attached to.
+ */
+function parseVocabularyCandidate(value: unknown): PracticeVocabularyCandidate | null {
+  if (!isRecord(value)) return null;
+  const hangul = coerceGloss(value.hangul) ?? coerceGloss(value.korean);
+  const english = candidateGloss(value);
+  if (!hangul || !english) return null;
   const examples = value.examples;
+  const parsedExamples = Array.isArray(examples)
+    ? examples.flatMap((item) => {
+        if (!isRecord(item)) return [];
+        const exampleHangul = coerceGloss(item.hangul);
+        const exampleEnglish = candidateGloss(item);
+        if (!exampleHangul || !exampleEnglish) return [];
+        return [{ hangul: exampleHangul, english: exampleEnglish }];
+      })
+    : undefined;
   return {
-    hangul: requireString(value.hangul, `${path}.hangul`),
-    english: requireString(value.english, `${path}.english`),
-    examples: Array.isArray(examples)
-      ? examples.map((item, index) => {
-          if (!isRecord(item)) {
-            throw new Error(`Invalid practice JSON: ${path}.examples[${index}] must be an object`);
-          }
-          return {
-            hangul: requireString(item.hangul, `${path}.examples[${index}].hangul`),
-            english: requireString(item.english, `${path}.examples[${index}].english`),
-          };
-        })
-      : undefined,
+    hangul,
+    english,
+    examples: parsedExamples && parsedExamples.length > 0 ? parsedExamples : undefined,
   };
 }
 
@@ -286,7 +320,13 @@ export function validatePracticeSessionJson(raw: unknown): PracticeSessionJson {
     if (!Array.isArray(raw.vocabulary_candidates)) {
       throw new Error('Invalid practice JSON: vocabulary_candidates must be an array');
     }
-    session.vocabulary_candidates = raw.vocabulary_candidates.map((item, index) => parseVocabularyCandidate(item, `vocabulary_candidates[${index}]`));
+    const candidates = raw.vocabulary_candidates.flatMap((item) => {
+      const candidate = parseVocabularyCandidate(item);
+      return candidate ? [candidate] : [];
+    });
+    if (candidates.length > 0) {
+      session.vocabulary_candidates = candidates;
+    }
   }
 
   return session;

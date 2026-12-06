@@ -148,20 +148,22 @@ Always check that the data is still consistent (same command on every OS):
 
 .. code-block:: bash
 
-   uv run poe validate
+   uv run poe soju-validate
 
 You want this to finish without errors before you rely on the new verb in the site.
 
 Step 5 — See it in the browser
 ------------------------------
 
-Start the site (if it is not already running) — same on every OS:
+Start the site (if it is not already running):
 
 .. code-block:: bash
 
-   docker compose up
+   uv run poe up --prod
 
-Open http://localhost:14321, go to **Verbs**, and look for **웃다** / to laugh.
+(native Windows: ``docker compose up -d``)
+
+Open http://localhost:8080, go to **Verbs**, and look for **웃다** / to laugh.
 
 Tips
 ----

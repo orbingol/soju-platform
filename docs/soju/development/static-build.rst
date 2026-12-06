@@ -7,14 +7,21 @@ helper (used by CI as well):
 
 .. code-block:: bash
 
-   scripts/docker-build-web.sh              # image only (soju-web:static)
-   scripts/docker-build-web.sh ./site-app   # build + extract /app/build
+   scripts/container-build-web.sh              # image only (soju-web:static)
+   scripts/container-build-web.sh ./site-app   # build + extract /app/build
 
-Equivalent ``docker build``:
+Docker equivalent:
 
 .. code-block:: bash
 
    docker build -f docker/Dockerfile.web --target build -t soju-web:static .
+
+Apple container on macOS (``container build``, same ``-f``, ``--target``, ``-t``, and
+``--build-arg`` intent):
+
+.. code-block:: bash
+
+   container build -f docker/Dockerfile.web --target build -t soju-web:static .
 
 Defaults bake a Pages-safe site: empty ``PUBLIC_BASE_PATH`` (site at ``/``),
 ``PUBLIC_AI_ENABLED=false``, ``PUBLIC_TTS_ENGINE=browser``. The root layout
@@ -26,8 +33,8 @@ so project Pages URLs like ``/<repo>/`` resolve on first load. Override any knob
 
 .. code-block:: bash
 
-   PUBLIC_BASE_PATH=/soju-platform scripts/docker-build-web.sh ./site-app
-   PUBLIC_TTS_ENGINE=local scripts/docker-build-web.sh ./site-app
+   PUBLIC_BASE_PATH=/soju-platform scripts/container-build-web.sh ./site-app
+   PUBLIC_TTS_ENGINE=local scripts/container-build-web.sh ./site-app
 
 Controllable build-args: ``PUBLIC_BASE_PATH``, ``PUBLIC_TTS_ENGINE``,
 ``PUBLIC_AI_ENABLED``, ``PUBLIC_AI_BASE_URL``. Model, embed model, tutor name/prompt,
@@ -40,7 +47,7 @@ made from a build produced this way. This is intentional so the same codebase ca
 serve both a local, AI-enabled deployment (see :doc:`ai`) and a public static one
 from a single build pipeline.
 
-Use :doc:`site` for the regular local dev server (``docker compose up``), which keeps
+Use :doc:`site` for the regular local dev server (``uv run poe up``), which keeps
 Practice and Chat live when ``PUBLIC_AI_ENABLED=true``. Compose does **not** build
 the static export; that is Dockerfile-only (see above).
 
@@ -51,7 +58,7 @@ Four workflows under ``.github/workflows/``:
 
 * **Lint** (``pre-commit.yml``) — ``uv run poe pre-commit`` on every branch push
 * **Build docs** (``build-docs.yml``) — ``uv run poe docs`` on every branch push
-* **Build app** (``build-app.yml``) — ``scripts/docker-build-web.sh`` on every branch push
+* **Build app** (``build-app.yml``) — ``scripts/container-build-web.sh`` on every branch push
 * **Publish to GitHub Pages** (``publish.yml``) — Docker web build + Sphinx + deploy on
   **published GitHub Releases** (and manual ``workflow_dispatch``)
 

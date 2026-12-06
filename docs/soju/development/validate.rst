@@ -5,19 +5,19 @@ Run after any change under ``data/`` — before committing and in CI:
 
 .. code-block:: bash
 
-   uv run poe validate
+   uv run poe soju-validate
 
 Or in the backend image (no local Python setup needed):
 
 .. code-block:: bash
 
-   docker compose run --rm --no-deps backend poe validate
+   scripts/container.sh run --rm -T --no-deps backend poe soju-validate
    # or any soju subcommand:
    uv run poe container-cli validate-schemas
    uv run poe container-cli align
    uv run poe container-cli registry
 
-``poe validate`` runs three checks in sequence, each also runnable on its own:
+``poe soju-validate`` runs three checks in sequence, each also runnable on its own:
 
 .. list-table::
    :header-rows: 1
@@ -27,13 +27,13 @@ Or in the backend image (no local Python setup needed):
      - Command
      - What it catches
    * - JSON Schema
-     - ``uv run poe validate-schemas``
+     - ``uv run poe soju-validate-schemas``
      - Malformed/missing fields against ``data/schemas/`` (see :doc:`editor`)
    * - Verb alignment
-     - ``uv run poe validate-align``
+     - ``uv run poe soju-validate-align``
      - Verb forms out of sync with the registry (``soju align``)
    * - Registry
-     - ``uv run poe validate-registry``
+     - ``uv run poe soju-validate-registry``
      - UUID/ref integrity and sense uniqueness — hangul + English meaning; homonyms are
        allowed (``soju registry``)
 

@@ -6,7 +6,7 @@
 #   cp src/soju/backend/config/files/example_backend.yaml ~/.config/soju/backend.yaml
 
 llm:
-  # Use host.docker.internal when the backend runs in Docker and Ollama is on the host.
+  # Use host.docker.internal when the backend runs in Docker and Ollama is on the host (SOJU_LLM_BASE_URL overrides this).
   # base_url: "http://host.docker.internal:11434"
   base_url: "http://localhost:11434"
 

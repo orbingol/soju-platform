@@ -35,11 +35,11 @@ repos:
     - id: prettier-web
       name: prettier (apps/web)
       language: node
-      # nodeenv's default "latest" is the first dist-index entry, including prereleases.
-      language_version: lts
+      # Match docker/Dockerfile.web (node:24); "lts" would float to newer majors.
+      language_version: 24.23.0
       entry: bash scripts/pre-commit-prettier.sh
       files: ^apps/web/.*\.(js|ts|css|html|json|svelte)$
       additional_dependencies:
-        - prettier@3.10.1
-        - prettier-plugin-svelte@3.5.2
-        - svelte@5.59.2
+        - prettier@3.10.2
+        - prettier-plugin-svelte@4.2.0
+        - svelte@5.60.2

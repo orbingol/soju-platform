@@ -6,7 +6,7 @@
 
 Omitted ``level`` means **unassigned** (not a silent default to ``1A``). Present
 ``level`` values must be keys in ``levels.yaml``; unlisted ids fail write paths and
-``soju registry`` / ``poe validate``.
+``soju registry`` / ``poe soju-validate``.
 
 .. list-table::
    :widths: 20 80

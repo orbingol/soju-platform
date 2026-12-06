@@ -25,6 +25,6 @@ tense must be present; **examples are optional** (verbs may be forms-only).
 .. code-block:: bash
 
    uv run soju align
-   uv run poe validate-align
+   uv run poe soju-validate-align
 
-**Skills:** none (automatic in ``poe validate``).
+**Skills:** none (automatic in ``poe soju-validate``).
