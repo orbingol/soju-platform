@@ -75,6 +75,39 @@ describe('staging', () => {
     expect(() => parsePracticeJson(JSON.stringify({ fill_in_blank: [{ answer: '커피' }] }))).toThrow(/fill_in_blank\[0\]\.prompt/);
   });
 
+  it('drops a vocabulary candidate whose english gloss is empty', () => {
+    const parsed = parsePracticeJson(
+      JSON.stringify({
+        sentences: [{ hangul: '커피 주세요', english: 'Coffee, please' }],
+        vocabulary_candidates: [
+          { hangul: '커피', english: 'coffee' },
+          { hangul: '메뉴', english: 'menu' },
+          { hangul: '계산', english: '' },
+        ],
+      }),
+    );
+    expect(parsed.sentences).toEqual([{ hangul: '커피 주세요', english: 'Coffee, please' }]);
+    expect(parsed.vocabulary_candidates).toEqual([
+      { hangul: '커피', english: 'coffee' },
+      { hangul: '메뉴', english: 'menu' },
+    ]);
+  });
+
+  it('reads a gloss from alternate vocabulary fields', () => {
+    const parsed = parsePracticeJson(
+      JSON.stringify({
+        vocabulary_candidates: [
+          { hangul: '학교', english: { text: 'school' } },
+          { korean: '병원', meaning: 'hospital' },
+        ],
+      }),
+    );
+    expect(parsed.vocabulary_candidates).toEqual([
+      { hangul: '학교', english: 'school' },
+      { hangul: '병원', english: 'hospital' },
+    ]);
+  });
+
   it('ignores romanization on practice sentences and vocabulary candidates', () => {
     const parsed = parsePracticeJson(
       JSON.stringify({

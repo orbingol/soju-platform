@@ -54,22 +54,63 @@ def _parse_story_sentence(value: Any, path: str) -> dict[str, str]:
     return {"hangul": hangul, "english": english.strip()}
 
 
+_GLOSS_KEYS = ("english", "en", "meaning", "translation", "gloss", "definition", "text")
+
+
+def _coerce_gloss(value: Any, *, depth: int = 0) -> str | None:
+    """Pull a gloss string out of the shapes models actually emit."""
+    if depth > 2:
+        return None
+    if isinstance(value, str):
+        text = value.strip()
+        return text or None
+    if isinstance(value, list):
+        parts: list[str] = []
+        for item in value:
+            part = _coerce_gloss(item, depth=depth + 1)
+            if part:
+                parts.append(part)
+        return "; ".join(parts) or None
+    if isinstance(value, dict):
+        for key in _GLOSS_KEYS:
+            found = _coerce_gloss(value.get(key), depth=depth + 1)
+            if found:
+                return found
+    return None
+
+
+def _candidate_fields(item: dict[str, Any]) -> dict[str, str] | None:
+    hangul = _coerce_gloss(item.get("hangul")) or _coerce_gloss(item.get("korean"))
+    if not hangul:
+        return None
+    english = None
+    for key in ("english", "en", "meaning", "translation", "gloss", "definition"):
+        english = _coerce_gloss(item.get(key))
+        if english:
+            break
+    if not english:
+        return None
+    return {"hangul": hangul, "english": english}
+
+
 def _parse_candidates(value: Any) -> list[dict[str, str]] | None:
+    """Keep candidates that have both hangul and english.
+
+    Optional extras often arrive with a blank gloss on the last item. Drop those
+    instead of failing the sentences, questions, or story they were attached to.
+    """
     if value is None:
         return None
     if not isinstance(value, list):
         raise PracticeSessionParseError('Invalid practice JSON: "vocabulary_candidates" must be an array')
     out: list[dict[str, str]] = []
-    for index, item in enumerate(value):
+    for item in value:
         if not isinstance(item, dict):
-            raise PracticeSessionParseError(f"Invalid practice JSON: vocabulary_candidates[{index}] must be an object")
-        out.append(
-            {
-                "hangul": _require_string(item.get("hangul"), f"vocabulary_candidates[{index}].hangul"),
-                "english": _require_string(item.get("english"), f"vocabulary_candidates[{index}].english"),
-            }
-        )
-    return out
+            continue
+        parsed = _candidate_fields(item)
+        if parsed is not None:
+            out.append(parsed)
+    return out or None
 
 
 def parse_practice_session_json(text: str) -> dict[str, Any]:
@@ -142,6 +183,8 @@ def parse_practice_session_json(text: str) -> dict[str, Any]:
     candidates = _parse_candidates(parsed.get("vocabulary_candidates"))
     if candidates is not None:
         session["vocabulary_candidates"] = candidates
+    elif isinstance(parsed.get("vocabulary_candidates"), list) and not session:
+        raise PracticeSessionParseError("Invalid practice JSON: vocabulary_candidates had no items with both hangul and english")
 
     if not any(key in session for key in ("sentences", "questions", "fill_in_blank", "story", "vocabulary_candidates")):
         raise PracticeSessionParseError("Invalid practice JSON: missing primary exercise payload")
