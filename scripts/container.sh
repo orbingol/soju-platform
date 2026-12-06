@@ -94,19 +94,20 @@ cmd_up() {
       *) args+=("$arg") ;;
     esac
   done
+  # Bash 3.2 (macOS /usr/bin/env bash) errors on "${args[@]}" when the array is empty under set -u.
   case "$RUNTIME" in
     docker)
       if ((foreground)); then
-        docker compose up "${args[@]}"
+        docker compose up ${args[@]+"${args[@]}"}
       else
-        docker compose up -d "${args[@]}"
+        docker compose up -d ${args[@]+"${args[@]}"}
       fi
       ;;
     opossum)
       if ((foreground)); then
-        opossum up --foreground "${args[@]}"
+        opossum up --foreground ${args[@]+"${args[@]}"}
       else
-        opossum up "${args[@]}"
+        opossum up ${args[@]+"${args[@]}"}
       fi
       ;;
   esac
