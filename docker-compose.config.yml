@@ -3,7 +3,8 @@
 # and the HMR port. YAML anchors do not cross Compose files, so these are service
 # fields rather than anchors.
 #
-# `uv run poe setup-ollama` pulls the same model names on the host.
+# Prod Ollama stores models in the ollama_data volume. `uv run poe setup-ollama`
+# pulls the same names into the host app, which dev uses.
 
 services:
   web:

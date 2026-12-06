@@ -12,10 +12,9 @@
 #               http://localhost:14322      API
 #               http://localhost:14323      Docs
 # Internal listen ports (Compose network ``soju``): web:14321 · backend:14322 · docs:14323
-# Host Ollama: backend uses host.docker.internal:11434 (see docker/soju/backend*.yaml).
-#
-# Ollama model cache on the host (default: ~/.ollama). Override with OLLAMA_DATA_DIR.
-x-ollama-volume: &ollama-volume "${OLLAMA_DATA_DIR:-${HOME}/.ollama}:/root/.ollama"
+# Prod runs Ollama in the stack (image ollama/ollama:latest, volume ollama_data).
+# The backend calls http://ollama:11434. Dev (docker-compose.dev.yml) does not
+# start that service and uses Ollama on the host instead.
 
 include:
   - docker-compose.config.yml
@@ -69,8 +68,8 @@ services:
       - ./data:/data:ro
     environment:
       DATA_DIR: /data
-      # opossum substitutes its host gateway; Docker falls back to host.docker.internal (extra_hosts).
-      SOJU_LLM_BASE_URL: "http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434"
+      # Prod talks to the ollama service. Dev overrides this with the host URL.
+      SOJU_LLM_BASE_URL: http://ollama:11434
     extra_hosts:
       - host.docker.internal:host-gateway
     expose:
@@ -80,6 +79,7 @@ services:
     restart: unless-stopped
 
   docs:
+    image: soju-docs:prod
     build:
       context: .
       dockerfile: docker/Dockerfile.docs
@@ -109,29 +109,26 @@ services:
     restart: unless-stopped
 
   ollama:
-    image: ollama/ollama
-    profiles: ["ollama"]
+    image: ollama/ollama:latest
     environment:
       OLLAMA_ORIGINS: "*"
-    ports:
-      - "11434:11434"
     volumes:
-      - *ollama-volume
+      - ollama_data:/root/.ollama
     networks:
       - soju
+    restart: unless-stopped
 
-  # Ensures the chat + embedding models exist in the shared Ollama cache (pull is incremental).
+  # Pulls the chat and embed models into the ollama volume. Model names are in
+  # docker-compose.config.yml. Dev puts this service behind a profile so it does not run.
   ollama-pull:
-    image: ollama/ollama
-    profiles: ["ollama"]
+    image: ollama/ollama:latest
     depends_on:
       ollama:
         condition: service_started
     environment:
       OLLAMA_HOST: http://ollama:11434
-      # OLLAMA_MODEL and OLLAMA_EMBED_MODEL come from docker-compose.config.yml.
     volumes:
-      - *ollama-volume
+      - ollama_data:/root/.ollama
     networks:
       - soju
     entrypoint: ["/bin/sh", "-c"]
@@ -158,3 +155,4 @@ services:
 
 volumes:
   web_node_modules:
+  ollama_data:

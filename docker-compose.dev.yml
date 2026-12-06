@@ -1,14 +1,21 @@
-# Dev override: publish Vite / FastAPI / docs on the host; skip nginx.
+# Dev override: publish Vite / FastAPI / docs on the host.
+# nginx, Ollama, and the model pull stay behind the prod-only profile.
+# Tunable values live in docker-compose.config.yml. This file overrides the API URL and HMR port.
 #
 #   uv run poe up
-#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 #
 # UI http://localhost:14321  ·  API http://localhost:14322  ·  Docs http://localhost:14323
 
 services:
+  # Defined in docker-compose.yml and started by prod. Dev leaves them out.
   nginx:
-    # Keep the service defined but out of the default project start set.
-    profiles: ["nginx"]
+    profiles: ["prod-only"]
+
+  ollama:
+    profiles: ["prod-only"]
+
+  ollama-pull:
+    profiles: ["prod-only"]
 
   web:
     ports:
@@ -20,6 +27,9 @@ services:
   backend:
     ports:
       - "14322:14322"
+    environment:
+      # Docker Desktop: host.docker.internal. opossum dev: scripts/container.sh sets the bridge IP.
+      SOJU_LLM_BASE_URL: ${SOJU_LLM_BASE_URL:-http://host.docker.internal:11434}
     command:
       [
         "soju",
@@ -33,6 +43,8 @@ services:
       ]
 
   docs:
+    # Prod is nginx (soju-docs:prod). Dev must not reuse that tag: its command is sphinx-autobuild.
+    image: soju-docs:dev
     build:
       target: dev
     command:
