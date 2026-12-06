@@ -28,7 +28,7 @@ Document any aliases or shell helpers you rely on so agents reproduce your workf
 
 Note non-default paths, credentials handling, OS-specific quirks, etc.
 
-* … *(soju-specific: Ollama on host vs Docker; `PUBLIC_AI_*` overrides in `docker-compose.yml`; opossum has no `host.docker.internal`; backend uses `SOJU_LLM_BASE_URL` from `OPOSSUM_HOST_GATEWAY`)*
+* … *(soju-specific: prod runs Ollama in the stack; dev uses the host app; `PUBLIC_AI_*` in `docker-compose.config.yml`; opossum dev forwards the container bridge to `127.0.0.1:11434`)*
 
 ## In-flight context
 

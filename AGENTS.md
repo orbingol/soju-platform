@@ -48,11 +48,11 @@ Do **not** run `npm install` on the host. Use the `web_node_modules` compose vol
 
 Container commands go through [`scripts/container.sh`](scripts/container.sh). `SOJU_COMPOSE_RUNTIME=docker` or `SOJU_COMPOSE_RUNTIME=opossum` overrides the choice. When unset, macOS uses opossum and Linux and WSL use Docker Compose.
 
-Dev is `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh up`, or `uv run poe up`. Production is `scripts/container.sh up` (the script discovers `docker-compose.yml`), or `uv run poe up-prod`. `uv run poe up` and `uv run poe up-prod` take an optional `--build`. The script takes the subcommand first. Do not pass `-f` to it.
+Use `uv run poe up` for dev and `uv run poe up-prod` for prod. Both take an optional `--build`. `uv run poe logs` and `uv run poe container-down` watch and stop the stack. Poe calls `scripts/container.sh`. The script takes the subcommand first, so do not pass `-f` to it. Browser and model settings live in `docker-compose.config.yml`, which `docker-compose.yml` includes. Dev still selects `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml` when a command has no poe task.
 
 `up` is detached. Watch logs with `uv run poe logs [service] --follow`. Stop with `uv run poe container-down` or `scripts/container.sh down`.
 
-One-time macOS setup: `container system start`, then `sudo container system dns create opossum`. For AI features, bind Ollama to all interfaces with `launchctl setenv OLLAMA_HOST 0.0.0.0`, then restart the Ollama app. This exposes Ollama on the LAN. opossum has no `host.docker.internal`; compose sets `SOJU_LLM_BASE_URL` to `http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434` so the backend reaches host Ollama.
+One-time macOS setup is for the user to run if the runtime is not ready. Ask them to run `container system start`, then `sudo container system dns create opossum`. Do not run those commands. Prod (`uv run poe up-prod`) runs Ollama in the stack at `http://ollama:11434`. Dev (`uv run poe up`) does not start that service. On Docker, dev uses `host.docker.internal`. On opossum, dev forwards the container bridge to Ollama on `127.0.0.1` and does not publish it on the LAN.
 
 Native Windows runs Compose directly: `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d`, and the same `-f` pair for `down` and `build`.
 

@@ -6,7 +6,6 @@ Run the site
 .. code-block:: bash
 
    uv run poe up
-   # or: COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh up
 
 ``uv run poe up`` starts detached and returns. Watch logs with ``uv run poe logs --follow``.
 Stop with ``uv run poe container-down``.

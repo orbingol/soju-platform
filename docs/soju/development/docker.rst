@@ -4,7 +4,8 @@ Containers
 Compose services run the web app, FastAPI backend, Sphinx docs, and (in prod) nginx.
 The Compose **project name** is ``soju``: containers use the ``soju-`` prefix,
 named volumes use ``soju_``. Services share the internal ``soju`` bridge network.
-``scripts/container.sh`` sends each subcommand to the runtime selected below.
+``uv run poe`` is the command to use. It calls ``scripts/container.sh``, which selects the runtime below.
+Tunable browser and model values live in ``docker-compose.config.yml``.
 
 Runtimes
 --------
@@ -23,19 +24,11 @@ One-time macOS setup:
    container system start
    sudo container system dns create opossum
 
-**Host Ollama.** opossum ignores ``extra_hosts``, so ``host.docker.internal`` does
-not exist. Containers reach the Mac through ``${OPOSSUM_HOST_GATEWAY}``, which
-opossum substitutes. The backend reads ``SOJU_LLM_BASE_URL``. Compose sets it to
-``http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434``.
-The host Ollama must listen on ``0.0.0.0``. On macOS:
-
-.. code-block:: bash
-
-   launchctl setenv OLLAMA_HOST 0.0.0.0
-
-Then restart the Ollama app. This exposes Ollama on the LAN.
-Docker Compose reaches the host at ``host.docker.internal`` (see
-``docker/soju/backend.yaml``).
+**Ollama.** ``uv run poe up-prod`` starts ``ollama/ollama:latest`` on the Compose
+network. The backend calls ``http://ollama:11434``. The port is not published on
+the host. ``uv run poe up`` does not start that service. Docker dev uses
+``host.docker.internal``. opossum dev forwards the container bridge to the
+desktop app on ``127.0.0.1:11434`` and does not open Ollama on the LAN.
 
 Prod vs dev
 -----------
@@ -47,12 +40,8 @@ started. Live-reload Sphinx via ``sphinx-autobuild``. ``up`` is detached and acc
 .. code-block:: bash
 
    uv run poe up
-   # or
-   COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh up
 
-Watch logs with ``uv run poe logs --follow`` (or
-``COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh logs --follow``).
-The follow switch is ``--follow``, not ``-f``.
+Watch logs with ``uv run poe logs --follow``. The follow switch is ``--follow``, not ``-f``.
 Stop the dev stack with ``uv run poe container-down``.
 
 **Prod** — only nginx is published (``:8080``). Backend, Vite, and docs stay on the
@@ -61,12 +50,10 @@ Compose network. ``up-prod`` is detached and accepts ``--build``.
 .. code-block:: bash
 
    uv run poe up-prod
-   # or
-   scripts/container.sh up
 
-(native Windows: ``docker compose up -d``)
+(native Windows, without uv: ``docker compose up -d``)
 
-Stop prod with ``scripts/container.sh down`` or ``uv run poe container-down``
+Stop prod with ``uv run poe container-down``
 (native Windows: ``docker compose down``).
 
 .. list-table::
@@ -109,18 +96,6 @@ Log streaming uses ``logs --follow`` (not ``-f``).
      - ``uv run poe logs`` · optional service · ``--follow`` to stream
    * - Static web build
      - ``scripts/docker-build-web.sh`` (see :doc:`static-build`)
-
-Optional profiles
-------------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Goal
-     - Command
-   * - Ollama (AI features, containerized)
-     - ``COMPOSE_PROFILES=ollama scripts/container.sh up ollama ollama-pull``
 
 See :doc:`ai` for Practice/Chat setup and :doc:`tts` for local speech.
 

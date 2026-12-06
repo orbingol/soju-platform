@@ -58,7 +58,9 @@ uv run poe up-prod   # detached; returns. nginx :8080 only — UI /, API /api, d
 uv run poe build     # rebuild container images and exit
 ```
 
-`uv run poe up` and `uv run poe up-prod` return after start. Watch logs with `uv run poe logs` (`--follow` streams). Stop with `uv run poe container-down` or `scripts/container.sh down`.
+`uv run poe up` and `uv run poe up-prod` return after start. Watch logs with `uv run poe logs` (`--follow` streams). Stop with `uv run poe container-down`.
+
+Browser and model settings are in `docker-compose.config.yml`.
 
 Validation, tests, docs, and the rest of the tooling live in the Sphinx guide
 (dev: [http://localhost:14323/](http://localhost:14323/); prod: [http://localhost:8080/docs/](http://localhost:8080/docs/)):

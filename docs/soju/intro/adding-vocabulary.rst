@@ -130,7 +130,7 @@ Start the site (if it is not already running):
 
 .. code-block:: bash
 
-   scripts/container.sh up
+   uv run poe up-prod
 
 (native Windows: ``docker compose up -d``)
 

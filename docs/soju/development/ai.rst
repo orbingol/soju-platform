@@ -7,44 +7,27 @@ and docs ``:14323``. Prod (``poe up-prod``) publishes only nginx on ``:8080`` �
 UI at ``/``, API at ``/api/``, docs at ``/docs/`` — see :doc:`docker`.
 Set ``PUBLIC_AI_ENABLED=true`` (default in Compose).
 
-**Host Ollama (desktop app)** — usual setup:
+**Dev** uses the desktop app. ``uv run poe up`` does not start an Ollama container.
+Pull models on the host (same names as ``ollama-pull``):
 
 .. code-block:: bash
 
    uv run poe up
-   # or: uv run poe up-prod
-
-Pull models on the host (defaults match backend YAML / ``ollama-pull``):
-
-.. code-block:: bash
-
    uv run poe setup-ollama
-   # or: ollama pull gemma4:e4b && ollama pull nomic-embed-text
 
-The backend reads ``SOJU_LLM_BASE_URL``. Compose sets it to
-``http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434``.
-opossum ignores ``extra_hosts``, so ``host.docker.internal`` does not exist;
-opossum substitutes ``${OPOSSUM_HOST_GATEWAY}``. Docker Compose still reaches the
-host at ``host.docker.internal`` (see ``docker/soju/backend.yaml``).
-The host Ollama must listen on ``0.0.0.0``. On macOS:
+Docker reaches the desktop app at ``host.docker.internal``. On macOS, opossum
+forwards the container bridge to ``127.0.0.1:11434``.
+
+**Prod** runs Ollama in the stack. The backend calls ``http://ollama:11434``.
+Models live in the ``ollama_data`` volume, and ``ollama-pull`` fills the names
+in ``docker-compose.config.yml``.
 
 .. code-block:: bash
 
-   launchctl setenv OLLAMA_HOST 0.0.0.0
-
-Then restart the Ollama app. This exposes Ollama on the LAN.
+   uv run poe up-prod
 
 The **browser** calls ``PUBLIC_AI_BASE_URL``
 (default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up-prod``).
-
-**Ollama in Compose:**
-
-.. code-block:: bash
-
-   COMPOSE_PROFILES=ollama scripts/container.sh up ollama ollama-pull web
-
-The ``ollama`` services mount your host Ollama cache (default ``~/.ollama``).
-Override with ``OLLAMA_DATA_DIR`` if needed.
 
 Browser env (Compose)
 ---------------------
