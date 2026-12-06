@@ -385,8 +385,7 @@
               class="practice-story-textarea"
               rows="12"
               placeholder="예: 지난 주말에 집에 있었어요. TV를 보고 수학 강의를 준비했어요. 대학에서 수학을 가르치고 싶어요…"
-              bind:value={userStory}
-            ></textarea>
+              bind:value={userStory}></textarea>
             <div class="practice-toolbar practice-toolbar--end">
               <button type="button" onclick={evaluateStory} disabled={storyEvaluating || !hasSampleStory || !userStory.trim()}>
                 {storyEvaluating ? 'Evaluating…' : 'Evaluate'}
