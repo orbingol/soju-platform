@@ -40,14 +40,34 @@ do
   fi
 done
 
-docker build "${build_args[@]}" .
+runtime="$("$ROOT/scripts/container.sh" runtime)"
 
-if [ -n "$EXTRACT_DIR" ]; then
-  mkdir -p "$EXTRACT_DIR"
-  cid="$(docker create "$IMAGE_TAG")"
-  trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
-  docker cp "$cid:/app/build/." "$EXTRACT_DIR/"
-  docker rm -f "$cid" >/dev/null
-  trap - EXIT
-  echo "Extracted static site to $EXTRACT_DIR"
-fi
+case "$runtime" in
+  docker)
+    docker build "${build_args[@]}" .
+
+    if [ -n "$EXTRACT_DIR" ]; then
+      mkdir -p "$EXTRACT_DIR"
+      cid="$(docker create "$IMAGE_TAG")"
+      trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+      docker cp "$cid:/app/build/." "$EXTRACT_DIR/"
+      docker rm -f "$cid" >/dev/null
+      trap - EXIT
+      echo "Extracted static site to $EXTRACT_DIR"
+    fi
+    ;;
+  opossum)
+    container build "${build_args[@]}" .
+
+    if [ -n "$EXTRACT_DIR" ]; then
+      mkdir -p "$EXTRACT_DIR"
+      abs="$(cd "$EXTRACT_DIR" && pwd)"
+      container run --rm -v "$abs:/out" "$IMAGE_TAG" sh -c 'cp -R /app/build/. /out/'
+      echo "Extracted static site to $EXTRACT_DIR"
+    fi
+    ;;
+  *)
+    echo "Unknown runtime: $runtime" >&2
+    exit 1
+    ;;
+esac

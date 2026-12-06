@@ -47,18 +47,20 @@ sequence = [
 ]
 
 [tool.poe.tasks.container-up-dev]
-help = "Start Soju in dev mode: Vite :14321, API :14322, docs :14323 (no nginx)."
-cmd = "docker compose -f docker-compose.yml -f docker-compose.dev.yml up ${detach:+--detach}"
-args = [{ name = "detach", options = ["-d", "--detach"], type = "boolean", default = false, help = "Run containers in the background." }]
+help = "Start Soju in dev mode (detached): Vite :14321, API :14322, docs :14323 (no nginx)."
+cmd = "bash scripts/container.sh up ${build:+--build}"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
+args = [{ name = "build", options = ["--build"], type = "boolean", default = false, help = "Rebuild images before starting." }]
 
 [tool.poe.tasks.up]
 help = "Alias for container-up-dev."
 ref = "container-up-dev"
 
 [tool.poe.tasks.container-up-prod]
-help = "Start Soju in prod mode: nginx :8080 only (UI /, API /api, docs /docs)."
-cmd = "docker compose up ${detach:+--detach}"
-args = [{ name = "detach", options = ["-d", "--detach"], type = "boolean", default = false, help = "Run containers in the background." }]
+help = "Start Soju in prod mode (detached): nginx :8080 only (UI /, API /api, docs /docs)."
+cmd = "bash scripts/container.sh up ${build:+--build}"
+env = { COMPOSE_FILE = "docker-compose.yml" }
+args = [{ name = "build", options = ["--build"], type = "boolean", default = false, help = "Rebuild images before starting." }]
 
 [tool.poe.tasks.up-prod]
 help = "Alias for container-up-prod."
@@ -66,12 +68,14 @@ ref = "container-up-prod"
 
 [tool.poe.tasks.container-down]
 help = "Stop and remove Soju Compose containers (after container-up-dev or container-up-prod)."
-cmd = "docker compose -f docker-compose.yml -f docker-compose.dev.yml down ${volumes:+--volumes}"
+cmd = "bash scripts/container.sh down ${volumes:+--volumes}"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
 args = [{ name = "volumes", options = ["-v", "--volumes"], type = "boolean", default = false, help = "Also remove named volumes (e.g. docs_build, node_modules)." }]
 
 [tool.poe.tasks.container-build]
 help = "Rebuild all Compose images (web, backend, docs, nginx) and exit."
-cmd = "docker compose -f docker-compose.yml -f docker-compose.dev.yml build"
+cmd = "bash scripts/container.sh build"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
 
 [tool.poe.tasks.build]
 help = "Alias for container-build."
@@ -79,11 +83,24 @@ ref = "container-build"
 
 [tool.poe.tasks.container-cli]
 help = "Run soju CLI in the backend image (pass any soju args; e.g. poe container-cli validate-schemas)."
-cmd = "docker compose run --rm --no-deps backend soju"
+cmd = "bash scripts/container.sh run --rm --no-deps backend soju"
 
 [tool.poe.tasks.soju]
 help = "Alias for container-cli."
 ref = "container-cli"
+
+[tool.poe.tasks.container-logs]
+help = "Show service logs (all, or one service); --follow to stream."
+cmd = "bash scripts/container.sh logs ${follow:+--follow} ${service}"
+env = { COMPOSE_FILE = "docker-compose.yml:docker-compose.dev.yml" }
+args = [
+  { name = "service", positional = true, default = "", help = "Service name (web, backend, docs, nginx)." },
+  { name = "follow", options = ["--follow"], type = "boolean", default = false, help = "Stream new log lines." },
+]
+
+[tool.poe.tasks.logs]
+help = "Alias for container-logs."
+ref = "container-logs"
 
 [tool.poe.tasks.pre-commit]
 help = "Run pre-commit hooks on all files."
