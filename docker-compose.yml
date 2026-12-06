@@ -110,6 +110,9 @@ services:
 
   ollama:
     image: ollama/ollama:latest
+    # gemma4:e4b needs several GB. The default 1 GB VM kills llama-server (OOM)
+    # and chat completions return 500.
+    mem_limit: 12g
     environment:
       OLLAMA_ORIGINS: "*"
     volumes:
