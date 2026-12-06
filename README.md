@@ -80,7 +80,7 @@ uv run poe docs-serve
 Vendored assets distributed with this repository:
 
 - [Pico CSS](https://picocss.com) (`apps/web/static/vendor/pico.min.css`): MIT
-- [Simple Icons](https://github.com/simple-icons/simple-icons) (GitHub glyph in the site footer): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Simple Icons](https://github.com/simple-icons/simple-icons): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## Author(s)
 
