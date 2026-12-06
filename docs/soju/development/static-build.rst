@@ -7,8 +7,8 @@ helper (used by CI as well):
 
 .. code-block:: bash
 
-   scripts/docker-build-web.sh              # image only (soju-web:static)
-   scripts/docker-build-web.sh ./site-app   # build + extract /app/build
+   scripts/container-build-web.sh              # image only (soju-web:static)
+   scripts/container-build-web.sh ./site-app   # build + extract /app/build
 
 Docker equivalent:
 
@@ -33,8 +33,8 @@ so project Pages URLs like ``/<repo>/`` resolve on first load. Override any knob
 
 .. code-block:: bash
 
-   PUBLIC_BASE_PATH=/soju-platform scripts/docker-build-web.sh ./site-app
-   PUBLIC_TTS_ENGINE=local scripts/docker-build-web.sh ./site-app
+   PUBLIC_BASE_PATH=/soju-platform scripts/container-build-web.sh ./site-app
+   PUBLIC_TTS_ENGINE=local scripts/container-build-web.sh ./site-app
 
 Controllable build-args: ``PUBLIC_BASE_PATH``, ``PUBLIC_TTS_ENGINE``,
 ``PUBLIC_AI_ENABLED``, ``PUBLIC_AI_BASE_URL``. Model, embed model, tutor name/prompt,
@@ -58,7 +58,7 @@ Four workflows under ``.github/workflows/``:
 
 * **Lint** (``pre-commit.yml``) — ``uv run poe pre-commit`` on every branch push
 * **Build docs** (``build-docs.yml``) — ``uv run poe docs`` on every branch push
-* **Build app** (``build-app.yml``) — ``scripts/docker-build-web.sh`` on every branch push
+* **Build app** (``build-app.yml``) — ``scripts/container-build-web.sh`` on every branch push
 * **Publish to GitHub Pages** (``publish.yml``) — Docker web build + Sphinx + deploy on
   **published GitHub Releases** (and manual ``workflow_dispatch``)
 

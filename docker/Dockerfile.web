@@ -19,7 +19,7 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "14321"]
 #   docker build -f docker/Dockerfile.web --target build \
 #     --build-arg PUBLIC_BASE_PATH=/soju-platform \
 #     -t soju-web:static .
-# Or: scripts/docker-build-web.sh [extract-dir]
+# Or: scripts/container-build-web.sh [extract-dir]
 FROM deps AS build
 
 WORKDIR /app

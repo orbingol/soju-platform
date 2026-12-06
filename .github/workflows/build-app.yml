@@ -24,4 +24,4 @@ jobs:
 
       - name: Build static web image
         # Dockerfile defaults: empty PUBLIC_BASE_PATH, PUBLIC_TTS_ENGINE=browser, AI off.
-        run: scripts/docker-build-web.sh
+        run: scripts/container-build-web.sh

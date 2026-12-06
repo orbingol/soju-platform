@@ -39,7 +39,7 @@ jobs:
           PUBLIC_BASE_PATH: ${{ env.PUBLIC_BASE_PATH }}
           # Explicit Pages-safe TTS (also the Dockerfile default).
           PUBLIC_TTS_ENGINE: browser
-        run: scripts/docker-build-web.sh site-app
+        run: scripts/container-build-web.sh site-app
 
       - name: Build Sphinx docs
         run: uv run poe docs
