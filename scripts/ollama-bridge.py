@@ -21,8 +21,8 @@ async def _pipe(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> N
                 break
             writer.write(data)
             await writer.drain()
-    except Exception:
-        pass
+    except (ConnectionError, TimeoutError):
+        return
     finally:
         writer.close()
 
