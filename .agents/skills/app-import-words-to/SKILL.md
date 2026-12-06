@@ -34,7 +34,7 @@ cat records.json | uv run soju import words --topic <topic> --stdin-json
 uv run poe validate
 ```
 
-Add `--level 1A` for a batch level. Per-record `"level"` wins. Omit both and the word stays unassigned. In Docker: `docker compose run --rm --no-deps backend poe validate`.
+Add `--level 1A` for a batch level. Per-record `"level"` wins. Omit both and the word stays unassigned. In a container: `scripts/container.sh run --rm -T --no-deps backend poe validate`.
 
 ## Report
 

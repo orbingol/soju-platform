@@ -83,7 +83,7 @@ uv run poe test
 When the user asks and the branch changes `apps/web/`, also run:
 
 ```bash
-docker compose run --rm --no-deps web npm test
+scripts/container.sh run --rm -T --no-deps web npm test
 ```
 
 If the tests fail, tell the user. Do not fix anything. Do not open the pull request or push.

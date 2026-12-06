@@ -38,6 +38,7 @@ packaged defaults under ``src/soju/backend/config/files/``. Compose mounts
 
 With ``uv run poe up``, the UI is on ``http://localhost:14321``, the API on
 ``http://localhost:14322``, and docs on ``http://localhost:14323``.
-With ``uv run poe up-prod`` / ``docker compose up``, only nginx is public:
+With ``uv run poe up-prod`` / ``scripts/container.sh up`` (native Windows:
+``docker compose up -d``), only nginx is public:
 ``http://localhost:8080/`` (UI), ``/api/`` (FastAPI), ``/docs/`` (Sphinx).
 See :doc:`/development/ai` and :doc:`/development/tts`.

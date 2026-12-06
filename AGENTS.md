@@ -1,6 +1,9 @@
-# AGENTS.md
+# Agent instructions
 
-Essential context for human contributors and AI coding agents (Cursor, Copilot, Claude Code, OpenCode, and similar) working on the **Soju (소주)** Korean language learning platform.
+## Context
+
+Soju (소주) is a Korean language learning platform.
+These notes are for contributors and coding agents (Cursor, Copilot, Claude Code, OpenCode, and similar).
 
 ## Local instructions (optional)
 
@@ -11,6 +14,24 @@ If an `AGENTS.local.md` file exists at the repository root, agents **should also
 - If the file is absent, ignore it silently—do not ask the user to create one.
 - A starter template is committed at [`AGENTS.local.md-example`](AGENTS.local.md-example); copy it to `AGENTS.local.md` and edit as needed (`cp AGENTS.local.md-example AGENTS.local.md`).
 
+## Guardrails
+
+- Do not assume. Ask when a choice is open. If these instructions conflict with the user prompt, say so and offer options.
+- Keep diffs focused. Change only what the task requires, and match existing patterns in the touched area.
+- If a request is ambiguous or would require broad refactors, stop and ask rather than guessing.
+- Commit and open pull requests only when the user asks. Open a draft and leave the merge to the user. Never merge a pull request.
+- Always work on a branch. Never work on the default branch. If the checkout is the default branch, ask.
+- Do not install software on the host. `uv` is the one host tool. Node and npm stay in the container.
+- When something fails, report it and suggest how to fix it.
+- Keep the final report brief, and include the important details.
+
+## Stack
+
+- Backend: Python 3.12, FastAPI, uv, poe.
+- Web: SvelteKit 3 (Svelte 5), TypeScript 6.x (hold until `svelte-check` accepts 7), Vite 8, Vitest 5, vendored Pico CSS 2.1.1 (`apps/web/static/vendor/`).
+- Images: `node:24-alpine` (web), `python:3.12-slim` (backend and docs), `nginx:alpine`.
+- Do not add `svelte.config.js`. The config lives in `apps/web/vite.config.ts`. `#lib` is the `src/lib` alias.
+
 ## Requirements
 
 Use **uv** for Python and **poe-the-poet** for repo tasks (`uv run poe <task>`).
@@ -19,7 +40,23 @@ Use **uv** for Python and **poe-the-poet** for repo tasks (`uv run poe <task>`).
 - If `.venv` is missing or imports fail, ask the user to run that first.
 - If **`uv` is not installed** (command not found), ask the user to install it. Do **not** attempt to install uv yourself. Point users to [uv](https://docs.astral.sh/uv/).
 
-**Node / SvelteKit:** run the web app in Docker only. Do **not** run `npm install` on the host — use the `web_node_modules` compose volume. If `apps/web/node_modules/` exists locally, delete it.
+On macOS the container runtime is Apple `container` with [opossum](https://suruseas.github.io/opossum/). On Linux and WSL it is Docker Compose. Native Windows users run `docker compose` directly.
+
+Do **not** run `npm install` on the host. Use the `web_node_modules` compose volume. If `apps/web/node_modules/` exists locally, delete it.
+
+## Execution
+
+Container commands go through [`scripts/container.sh`](scripts/container.sh). `SOJU_COMPOSE_RUNTIME=docker` or `SOJU_COMPOSE_RUNTIME=opossum` overrides the choice. When unset, macOS uses opossum and Linux and WSL use Docker Compose.
+
+Dev is `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh up`, or `uv run poe up`. Production is `scripts/container.sh up` (the script discovers `docker-compose.yml`), or `uv run poe up-prod`. `uv run poe up` and `uv run poe up-prod` take an optional `--build`. The script takes the subcommand first. Do not pass `-f` to it.
+
+`up` is detached. Watch logs with `uv run poe logs [service] --follow`. Stop with `uv run poe container-down` or `scripts/container.sh down`.
+
+One-time macOS setup: `container system start`, then `sudo container system dns create opossum`. For AI features, bind Ollama to all interfaces with `launchctl setenv OLLAMA_HOST 0.0.0.0`, then restart the Ollama app. This exposes Ollama on the LAN. opossum has no `host.docker.internal`; compose sets `SOJU_LLM_BASE_URL` to `http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434` so the backend reaches host Ollama.
+
+Native Windows runs Compose directly: `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d`, and the same `-f` pair for `down` and `build`.
+
+Set `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml` for dev one-off `web` commands (`npm run format`, `npm test`, `npm run check`) when the script does not get it from poe.
 
 ## Quick commands
 
@@ -29,10 +66,11 @@ Assume Python commands run as `uv run …` or `uv run poe …` unless the venv i
 |------|---------|
 | Validate all data | `uv run poe validate` |
 | Lint / pre-commit | `uv run poe lint` / `uv run poe pre-commit` |
-| Web format (Docker) | `docker compose run --rm --no-deps web npm run format` |
-| Validate in Docker | `uv run poe container-cli` (alias `soju`) e.g. `validate-schemas` · full suite: `docker compose run --rm --no-deps backend poe validate` |
-| Web (dev) | `uv run poe container-up-dev` (alias `up`) → UI :14321, API :14322, docs :14323 (no nginx) |
-| Web (prod) | `uv run poe container-up-prod` (alias `up-prod`) / `docker compose up` → http://localhost:8080/ (API `/api`, docs `/docs`) |
+| Web format | `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh run --rm -T --no-deps web npm run format` |
+| Validate in a container | `uv run poe container-cli` (alias `soju`) e.g. `validate-schemas` · full suite: `scripts/container.sh run --rm -T --no-deps backend poe validate` |
+| Web (dev) | `uv run poe container-up-dev` (alias `up`) → UI :14321, API :14322, docs :14323 (no nginx). Detached. |
+| Web (prod) | `uv run poe container-up-prod` (alias `up-prod`) or `scripts/container.sh up` → http://localhost:8080/ (API `/api`, docs `/docs`). Detached. Native Windows: `docker compose up -d`. |
+| Logs | `uv run poe logs` (alias of `container-logs`; optional service; `--follow` to stream) |
 | Web (stop) | `uv run poe container-down` · `--volumes` to drop named volumes |
 | Rebuild images | `uv run poe container-build` (alias `build`; web + backend + docs + nginx; exits when done) |
 | Pull Ollama models | `uv run poe setup-ollama` (chat + embed defaults) |
@@ -48,6 +86,27 @@ Assume Python commands run as `uv run …` or `uv run poe …` unless the venv i
 | Build / serve docs | `uv run poe docs` · `uv run poe docs-serve` (host live :14323; Compose prod: http://localhost:8080/docs/) |
 
 Docker Compose **project name:** `soju` (`name: soju` in `docker-compose.yml`). Containers use the `soju-` prefix; named volumes use `soju_`.
+
+## Preview
+
+- Dev UI: <http://localhost:14321>
+- Dev API: <http://localhost:14322> (`/health`)
+- Dev docs: <http://localhost:14323>
+- Prod: <http://localhost:8080> (`/`, `/api/`, `/docs/`)
+
+## Surfaces
+
+- `apps/web/` — web app
+- `src/soju/cli/` — CLI
+- `src/soju/services/` — services
+- `src/soju/backend/` — FastAPI API (do not revive `docker/piper`)
+- `data/content/registry/` — vocabulary registry and examples
+- `data/content/topics/` — `manifest.yaml` and `<id>/topic.yaml` entry lists
+- `data/content/grammar/` — manifest and `patterns/`
+- `data/content/verbs/forms/` — verb forms
+- `docker/` — images, Compose files, and backend config
+- `scripts/` — `container.sh`
+- `docs/soju/` — Sphinx user guide (`development/`, `cli/`)
 
 ## Python CLI
 
@@ -67,7 +126,7 @@ One console entry is installed by `uv sync`: **`soju`**. Invoke as `uv run soju 
 | **`embed-index`** | Build Ollama embedding cache for Practice retrieval (`data/cache/embeddings/`) |
 | **`backend`** | Run FastAPI Soju API (LLM proxy + TTS) |
 
-**Poe shortcuts:** `validate`, `validate-schemas`, `validate-align`, `validate-registry`, `container-cli` / `soju`, `container-up-dev` / `up`, `container-up-prod` / `up-prod`, `container-down`, `container-build` / `build`, `setup-ollama`, `test`, `pre-commit`, `lint`, `import-words`, `import-verbs`, `translate-words`, `embed-index`, `docs`, `docs-serve`.
+**Poe shortcuts:** `validate`, `validate-schemas`, `validate-align`, `validate-registry`, `container-cli` / `soju`, `container-up-dev` / `up`, `container-up-prod` / `up-prod`, `container-down`, `container-build` / `build`, `container-logs` / `logs`, `setup-ollama`, `test`, `pre-commit`, `lint`, `import-words`, `import-verbs`, `translate-words`, `embed-index`, `docs`, `docs-serve`.
 
 ## Documentation
 
@@ -92,7 +151,7 @@ One console entry is installed by `uv sync`: **`soju`**. Invoke as `uv run soju 
 2. **Vocabulary changes:** follow [Vocabulary writes](#vocabulary-writes)—always end with `uv run poe validate` (or `uv run poe container-cli …`).
 3. **Web UI:** place app code under `apps/web/`; data from `DATA_DIR` (`./data` on host, `/data` in Docker).
 4. **Python tooling:** place CLI code under `src/soju/cli/`; services under `src/soju/services/`.
-5. **Before finishing:** `uv run poe validate` after any `data/` change; run web tests in Docker when touching `apps/web/src/lib/`.
+5. **Before finishing:** `uv run poe validate` after any `data/` change; run web tests in a container (`scripts/container.sh`) when touching `apps/web/src/lib/`.
 
 ## Vocabulary writes
 
@@ -154,14 +213,21 @@ uv run soju promote --topic <id> --dry-run
 uv run poe validate
 ```
 
-Or: `docker compose run --rm --no-deps backend poe validate`
+Or: `scripts/container.sh run --rm -T --no-deps backend poe validate`
 
 ## Tasks common to all workflows
 
 - Run `uv run poe validate` after any change under `data/`.
-- Web unit tests: `apps/web/src/lib/` (`*.test.ts`); run in Docker: `docker compose exec web npm test` (or `docker compose run --rm web npm test`).
+- Web unit tests: `apps/web/src/lib/` (`*.test.ts`); run in a container: `scripts/container.sh run --rm -T --no-deps web npm test`.
 - Python unit tests: `uv run poe test`.
 - Prefer the catalog above; expand flags/options from `docs/soju/cli/` or `uv run soju <subcommand> --help`.
+
+## Verification
+
+- After any change under `data/`, run `uv run poe validate`.
+- Run `uv run poe test` and `uv run poe pre-commit`.
+- Web tests: `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh run --rm -T --no-deps web npm test`
+- Web check, the same way: `COMPOSE_FILE=docker-compose.yml:docker-compose.dev.yml scripts/container.sh run --rm -T --no-deps web npm run check`
 
 ## Skills
 
@@ -175,4 +241,4 @@ Or: `docker compose run --rm --no-deps backend poe validate`
 - `tool-commit-changes` — split work into ordered commits on a branch
 - `tool-create-pull-request` — open a draft pull request after pre-commit passes, push follow-up commits when one exists, and leave the merge to the user
 - `tool-bump-versions` — action SHAs, pre-commit hook revisions, and image tags
-- `tool-dependency-check` — host git, GitHub CLI, uv, and Docker Compose
+- `tool-dependency-check` — host git, GitHub CLI, uv, and a container runtime (opossum or Docker Compose)

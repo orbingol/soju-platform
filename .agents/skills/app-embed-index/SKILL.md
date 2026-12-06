@@ -18,7 +18,7 @@ From the repository root. `soju embed-index` writes `data/cache/embeddings/`. Le
 
 ## Build
 
-Ollama must be reachable, on the host or with `docker compose --profile ollama up ollama ollama-pull`. The default model is `nomic-embed-text`.
+Ollama must be reachable, on the host or with `COMPOSE_PROFILES=ollama scripts/container.sh up ollama ollama-pull`. The default model is `nomic-embed-text`.
 
 ```bash
 uv run soju embed-index --dry-run

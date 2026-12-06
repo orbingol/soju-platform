@@ -10,11 +10,18 @@ helper (used by CI as well):
    scripts/docker-build-web.sh              # image only (soju-web:static)
    scripts/docker-build-web.sh ./site-app   # build + extract /app/build
 
-Equivalent ``docker build``:
+Docker equivalent:
 
 .. code-block:: bash
 
    docker build -f docker/Dockerfile.web --target build -t soju-web:static .
+
+Apple container on macOS (``container build``, same ``-f``, ``--target``, ``-t``, and
+``--build-arg`` intent):
+
+.. code-block:: bash
+
+   container build -f docker/Dockerfile.web --target build -t soju-web:static .
 
 Defaults bake a Pages-safe site: empty ``PUBLIC_BASE_PATH`` (site at ``/``),
 ``PUBLIC_AI_ENABLED=false``, ``PUBLIC_TTS_ENGINE=browser``. The root layout
@@ -40,7 +47,7 @@ made from a build produced this way. This is intentional so the same codebase ca
 serve both a local, AI-enabled deployment (see :doc:`ai`) and a public static one
 from a single build pipeline.
 
-Use :doc:`site` for the regular local dev server (``docker compose up``), which keeps
+Use :doc:`site` for the regular local dev server (``uv run poe up``), which keeps
 Practice and Chat live when ``PUBLIC_AI_ENABLED=true``. Compose does **not** build
 the static export; that is Dockerfile-only (see above).
 

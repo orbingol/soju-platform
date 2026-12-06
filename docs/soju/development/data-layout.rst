@@ -3,7 +3,7 @@ Data layout (overview)
 
 Canonical language data lives under ``data/content/``; staging content awaiting review
 lives at ``data/staging/``. Both are read via the ``DATA_DIR`` environment variable —
-``./data`` on the host, ``/data`` inside Docker containers.
+``./data`` on the host, ``/data`` inside containers.
 
 .. list-table::
    :header-rows: 1

@@ -14,7 +14,7 @@ the live Typer apps (``sphinxcontrib-typer``).
 
 **Validate after any data change:** ``uv run poe validate`` or
 ``uv run poe container-cli validate-schemas`` (and ``align`` / ``registry``) in the backend image;
-full suite: ``docker compose run --rm --no-deps backend poe validate``
+full suite: ``scripts/container.sh run --rm -T --no-deps backend poe validate``
 
 - :doc:`soju` (unified entry — all subcommands)
 - :doc:`import`

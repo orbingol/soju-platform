@@ -21,15 +21,27 @@ Pull models on the host (defaults match backend YAML / ``ollama-pull``):
    uv run poe setup-ollama
    # or: ollama pull gemma4:e4b && ollama pull nomic-embed-text
 
-The backend reaches host Ollama at ``http://host.docker.internal:11434``
-(see ``docker/soju/backend.yaml``). The **browser** calls ``PUBLIC_AI_BASE_URL``
-(default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up-prod``).
-
-**Ollama in Docker Compose:**
+The backend reads ``SOJU_LLM_BASE_URL``. Compose sets it to
+``http://${OPOSSUM_HOST_GATEWAY:-host.docker.internal}:11434``.
+opossum ignores ``extra_hosts``, so ``host.docker.internal`` does not exist;
+opossum substitutes ``${OPOSSUM_HOST_GATEWAY}``. Docker Compose still reaches the
+host at ``host.docker.internal`` (see ``docker/soju/backend.yaml``).
+The host Ollama must listen on ``0.0.0.0``. On macOS:
 
 .. code-block:: bash
 
-   docker compose --profile ollama up ollama ollama-pull web
+   launchctl setenv OLLAMA_HOST 0.0.0.0
+
+Then restart the Ollama app. This exposes Ollama on the LAN.
+
+The **browser** calls ``PUBLIC_AI_BASE_URL``
+(default ``http://localhost:14322`` in ``poe up``; ``/api`` in ``poe up-prod``).
+
+**Ollama in Compose:**
+
+.. code-block:: bash
+
+   COMPOSE_PROFILES=ollama scripts/container.sh up ollama ollama-pull web
 
 The ``ollama`` services mount your host Ollama cache (default ``~/.ollama``).
 Override with ``OLLAMA_DATA_DIR`` if needed.
@@ -122,7 +134,7 @@ Flow on **Generate session**:
 4. Browser calls chat completions through the Soju API with that RAG payload.
 
 ``/api/practice/retrieve`` is **dev-only** (same gate as ``/api/staging``): it runs under
-``vite dev`` / ``docker compose up``, not in the static production build. Missing or
+``vite dev`` / ``uv run poe up``, not in the static production build. Missing or
 corrupt cache returns ``503`` with a hint to run ``poe embed-index``.
 
 **UI controls**

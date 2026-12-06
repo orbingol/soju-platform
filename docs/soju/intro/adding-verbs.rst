@@ -155,13 +155,15 @@ You want this to finish without errors before you rely on the new verb in the si
 Step 5 — See it in the browser
 ------------------------------
 
-Start the site (if it is not already running) — same on every OS:
+Start the site (if it is not already running):
 
 .. code-block:: bash
 
-   docker compose up
+   scripts/container.sh up
 
-Open http://localhost:14321, go to **Verbs**, and look for **웃다** / to laugh.
+(native Windows: ``docker compose up -d``)
+
+Open http://localhost:8080, go to **Verbs**, and look for **웃다** / to laugh.
 
 Tips
 ----

@@ -62,7 +62,7 @@ cat records.json | uv run soju import words --topic common --stdin-json
 uv run poe validate
 ```
 
-Add `--level 1A` for a batch level. In Docker: `docker compose run --rm --no-deps backend poe validate`.
+Add `--level 1A` for a batch level. In a container: `scripts/container.sh run --rm -T --no-deps backend poe validate`.
 
 `soju import words --topic common --file words.txt` only merges examples for words already in the registry. New words need `--stdin-json`.
 

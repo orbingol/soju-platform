@@ -17,8 +17,8 @@ Validate
      - ``uv run poe validate``
    * - Schema / align / registry only
      - ``uv run poe validate-schemas`` · ``validate-align`` · ``validate-registry``
-   * - Validate in Docker
-     - ``uv run poe container-cli validate-schemas`` (alias: ``soju``; any ``soju`` args) · full suite: ``docker compose run --rm --no-deps backend poe validate``
+   * - Validate in a container
+     - ``uv run poe container-cli validate-schemas`` (alias: ``soju``; any ``soju`` args) · full suite: ``scripts/container.sh run --rm -T --no-deps backend poe validate``
 
 Compose
 -------
@@ -30,9 +30,11 @@ Compose
    * - Task
      - Command
    * - Dev (Vite :14321, API :14322, docs :14323)
-     - ``uv run poe container-up-dev`` (alias: ``up``)
+     - ``uv run poe container-up-dev`` (alias: ``up``) · detached; optional ``--build``
    * - Prod (nginx :8080 only)
-     - ``uv run poe container-up-prod`` (alias: ``up-prod``)
+     - ``uv run poe container-up-prod`` (alias: ``up-prod``) · detached; optional ``--build``
+   * - Logs
+     - ``uv run poe logs`` (alias of ``container-logs``) · optional service · ``--follow`` to stream
    * - Stop / remove containers
      - ``uv run poe container-down`` · ``--volumes`` drops named volumes
    * - Rebuild images (exit when done)

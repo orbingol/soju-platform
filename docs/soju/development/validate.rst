@@ -11,7 +11,7 @@ Or in the backend image (no local Python setup needed):
 
 .. code-block:: bash
 
-   docker compose run --rm --no-deps backend poe validate
+   scripts/container.sh run --rm -T --no-deps backend poe validate
    # or any soju subcommand:
    uv run poe container-cli validate-schemas
    uv run poe container-cli align
