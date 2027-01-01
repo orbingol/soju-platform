@@ -63,7 +63,7 @@ services:
       - ./docs:/app/docs:rw
       # Build output outside the docs bind mount so Docker never creates a
       # root-owned docs/_build/ mountpoint on the host (breaks ``poe docs`` clean).
-      # Also keeps container doctrees (Py 3.12) separate from host ``poe docs``.
+      # Also keeps container doctrees (Py 3.13) separate from host ``poe docs``.
       - docs_build:/app/docs-build
       - ./src:/app/src:ro
       - ./data:/app/data:ro

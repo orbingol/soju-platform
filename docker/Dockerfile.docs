@@ -1,7 +1,7 @@
 # Sphinx docs: static nginx (prod) or live-reload sphinx-autobuild (dev).
 # Both listen on :14323 inside the Compose network; host access is only via nginx /docs/.
 
-FROM python:3.12-slim AS docs-build
+FROM python:3.13-slim AS docs-build
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
