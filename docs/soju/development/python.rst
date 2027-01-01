@@ -1,8 +1,9 @@
 Local Python setup
 ===================
 
-Requires `uv <https://docs.astral.sh/uv/>`_ (do not use plain ``pip``/``venv`` — the
-project is managed entirely through ``uv``). From the repo root:
+Requires Python 3.13 or later and `uv <https://docs.astral.sh/uv/>`_ (do not use
+plain ``pip``/``venv`` — the project is managed entirely through ``uv``). From the
+repo root:
 
 .. code-block:: bash
 

@@ -27,9 +27,9 @@ If an `AGENTS.local.md` file exists at the repository root, agents **should also
 
 ## Stack
 
-- Backend: Python 3.12, FastAPI, uv, poe.
+- Backend: Python 3.13, FastAPI, uv, poe.
 - Web: SvelteKit 3 (Svelte 5), TypeScript 6.x (hold until `svelte-check` accepts 7), Vite 8, Vitest 5, vendored Pico CSS 2.1.1 (`apps/web/static/vendor/`).
-- Images: `node:24-alpine` (web), `python:3.12-slim` (backend and docs), `nginx:alpine`.
+- Images: `node:24-alpine` (web), `python:3.13-slim` (backend and docs), `nginx:alpine`.
 - Do not add `svelte.config.js`. The config lives in `apps/web/vite.config.ts`. `#lib` is the `src/lib` alias.
 
 ## Requirements
