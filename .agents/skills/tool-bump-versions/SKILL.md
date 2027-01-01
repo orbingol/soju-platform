@@ -69,8 +69,8 @@ Pulled image in [docker-compose.yml](../../../docker-compose.yml): `ollama/ollam
 Base images stay on their current tags unless the request names them:
 
 - [docker/Dockerfile.web](../../../docker/Dockerfile.web) — `node:24-alpine`
-- [docker/Dockerfile.backend](../../../docker/Dockerfile.backend) — `python:3.12-slim`, `ghcr.io/astral-sh/uv:latest`
-- [docker/Dockerfile.docs](../../../docker/Dockerfile.docs) — `python:3.12-slim`, `ghcr.io/astral-sh/uv:latest`, `nginx:alpine`
+- [docker/Dockerfile.backend](../../../docker/Dockerfile.backend) — `python:3.13-slim`, `ghcr.io/astral-sh/uv:latest`
+- [docker/Dockerfile.docs](../../../docker/Dockerfile.docs) — `python:3.13-slim`, `ghcr.io/astral-sh/uv:latest`, `nginx:alpine`
 - [docker/Dockerfile.nginx](../../../docker/Dockerfile.nginx) — `nginx:alpine`
 
 Leave `ghcr.io/astral-sh/uv:latest` floating unless the user asks to pin it.
